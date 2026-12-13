@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-13T06:08:12Z",
+  "updated_at": "2026-12-13T06:13:28Z",
   "repos": [
     {
       "name": ".github",
@@ -301,12 +301,23 @@
       "default_branch": "main",
       "description": "Modern RTL-friendly Next.js 15 & React 19 Q&A frontend for MetaRang FaqHub with OAuth login and level-based moderation.",
       "role": "unclassified",
-      "primary_stack": [],
-      "entry_points": [],
-      "exposes": [],
-      "consumes": [],
-      "analyzed": false,
-      "last_analyzed_at": null
+      "primary_stack": [
+        "Next.js",
+        "Node.js/JS",
+        "React"
+      ],
+      "entry_points": [
+        "src/components/layout/index.ts"
+      ],
+      "exposes": [
+        "API/RPC interface",
+        "Web UI"
+      ],
+      "consumes": [
+        "ci-actions@v2"
+      ],
+      "analyzed": true,
+      "last_analyzed_at": "2026-12-13T06:13:28Z"
     },
     {
       "name": "geo-maps",
@@ -317,9 +328,11 @@
       "primary_stack": [],
       "entry_points": [],
       "exposes": [],
-      "consumes": [],
-      "analyzed": false,
-      "last_analyzed_at": null
+      "consumes": [
+        "ci-actions@v2"
+      ],
+      "analyzed": true,
+      "last_analyzed_at": "2026-12-13T06:13:28Z"
     },
     {
       "name": "github-bale-router",
@@ -327,12 +340,18 @@
       "default_branch": "main",
       "description": "Centralized Cloudflare Worker & 3-Bot Bale Router for WORLD-OF-METARANG GitHub Organization Webhooks",
       "role": "unclassified",
-      "primary_stack": [],
-      "entry_points": [],
+      "primary_stack": [
+        "Cloudflare Workers"
+      ],
+      "entry_points": [
+        "worker.js"
+      ],
       "exposes": [],
-      "consumes": [],
-      "analyzed": false,
-      "last_analyzed_at": null
+      "consumes": [
+        "ci-actions@v2"
+      ],
+      "analyzed": true,
+      "last_analyzed_at": "2026-12-13T06:13:28Z"
     },
     {
       "name": "i18n-engine",
@@ -343,9 +362,11 @@
       "primary_stack": [],
       "entry_points": [],
       "exposes": [],
-      "consumes": [],
-      "analyzed": false,
-      "last_analyzed_at": null
+      "consumes": [
+        "ci-actions@v2"
+      ],
+      "analyzed": true,
+      "last_analyzed_at": "2026-12-13T06:13:28Z"
     },
     {
       "name": "map-api",
@@ -353,12 +374,22 @@
       "default_branch": "main",
       "description": "Meli-MAP Backend (iranpsc/Meli-MAP-backend) is the core geospatial data and vector tile serving infrastructure for MetaRang (Metaverse Rang), developed under Paradise Supply Chain Holding (iranpsc).",
       "role": "unclassified",
-      "primary_stack": [],
-      "entry_points": [],
-      "exposes": [],
-      "consumes": [],
-      "analyzed": false,
-      "last_analyzed_at": null
+      "primary_stack": [
+        "Next.js",
+        "Node.js/JS",
+        "React"
+      ],
+      "entry_points": [
+        "index.js"
+      ],
+      "exposes": [
+        "API/RPC interface"
+      ],
+      "consumes": [
+        "ci-actions@v2"
+      ],
+      "analyzed": true,
+      "last_analyzed_at": "2026-12-13T06:13:28Z"
     },
     {
       "name": "map-web",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "organization": "WORLD-OF-METARANG",
-  "last_updated": "2026-12-13T06:08:12Z",
+  "last_updated": "2026-12-13T06:13:28Z",
   "analyzed_repos": [
     ".github",
     "admin-panel",
@@ -17,14 +17,14 @@
     "core-microservices",
     "dao-governance",
     "defi-uniswap-liquidity",
-    "faqhub-api"
-  ],
-  "pending_repos": [
+    "faqhub-api",
     "faqhub-web",
     "geo-maps",
     "github-bale-router",
     "i18n-engine",
-    "map-api",
+    "map-api"
+  ],
+  "pending_repos": [
     "map-web",
     "metarang-media",
     "repo-topology",
