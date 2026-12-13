@@ -1,6 +1,75 @@
 {
   "version": "1.0.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-13T00:00:00Z",
-  "edges": []
+  "updated_at": "2026-12-13T06:05:05Z",
+  "edges": [
+    {
+      "id": "edge_4df92e892fa9",
+      "source": "ai-mcp-server",
+      "target": "ci-actions",
+      "relation_type": "uses_ci_workflow",
+      "protocol_or_medium": "GitHub Actions reusable workflow",
+      "contracts": [
+        "ci-actions@v2"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        ".github/workflows/metarang-core.yml"
+      ],
+      "confidence": "high",
+      "notes": "Referenced in repository GitHub Actions workflow",
+      "updated_at": "2026-12-13T06:05:05Z"
+    },
+    {
+      "id": "edge_dd115bd81ada",
+      "source": "app-reactjs",
+      "target": "ci-actions",
+      "relation_type": "uses_ci_workflow",
+      "protocol_or_medium": "GitHub Actions reusable workflow",
+      "contracts": [
+        "ci-actions@v2"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        ".github/workflows/metarang-core.yml"
+      ],
+      "confidence": "high",
+      "notes": "Referenced in repository GitHub Actions workflow",
+      "updated_at": "2026-12-13T06:05:05Z"
+    },
+    {
+      "id": "edge_de811be3b143",
+      "source": "admin-panel",
+      "target": "ci-actions",
+      "relation_type": "uses_ci_workflow",
+      "protocol_or_medium": "GitHub Actions reusable workflow",
+      "contracts": [
+        "ci-actions@v2"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        ".github/workflows/metarang-core.yml"
+      ],
+      "confidence": "high",
+      "notes": "Referenced in repository GitHub Actions workflow",
+      "updated_at": "2026-12-13T06:05:05Z"
+    },
+    {
+      "id": "edge_ed71b702e862",
+      "source": "ai-npc-engine",
+      "target": "ci-actions",
+      "relation_type": "uses_ci_workflow",
+      "protocol_or_medium": "GitHub Actions reusable workflow",
+      "contracts": [
+        "ci-actions@v2"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        ".github/workflows/metarang-core.yml"
+      ],
+      "confidence": "high",
+      "notes": "Referenced in repository GitHub Actions workflow",
+      "updated_at": "2026-12-13T06:05:05Z"
+    }
+  ]
 }

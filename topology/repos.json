@@ -1,72 +1,118 @@
 {
   "version": "1.0.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-13T05:58:29Z",
+  "updated_at": "2026-12-13T06:05:05Z",
   "repos": [
     {
       "name": ".github",
       "url": "https://github.com/WORLD-OF-METARANG/.github",
       "default_branch": "main",
       "description": "",
-      "role": "unclassified",
-      "primary_stack": [],
+      "role": "org-profile-and-templates",
+      "primary_stack": [
+        "Python"
+      ],
       "entry_points": [],
       "exposes": [],
       "consumes": [],
-      "analyzed": false,
-      "last_analyzed_at": null
+      "analyzed": true,
+      "last_analyzed_at": "2026-12-13T06:05:05Z"
     },
     {
       "name": "admin-panel",
       "url": "https://github.com/WORLD-OF-METARANG/admin-panel",
       "default_branch": "main",
       "description": "Centralized microservice administration panel and management dashboard for Metaverse Rang, featuring role-based access control (RBAC), citizen operations, and system monitoring.",
-      "role": "unclassified",
-      "primary_stack": [],
+      "role": "admin-dashboard",
+      "primary_stack": [
+        "Node.js/JS",
+        "PHP"
+      ],
       "entry_points": [],
-      "exposes": [],
-      "consumes": [],
-      "analyzed": false,
-      "last_analyzed_at": null
+      "exposes": [
+        "API/RPC interface",
+        "Web UI"
+      ],
+      "consumes": [
+        "ci-actions@v2"
+      ],
+      "analyzed": true,
+      "last_analyzed_at": "2026-12-13T06:05:05Z"
     },
     {
       "name": "ai-mcp-server",
       "url": "https://github.com/WORLD-OF-METARANG/ai-mcp-server",
       "default_branch": "main",
       "description": "Official Read-Only Remote MCP Server for the Metaverse Rang (MetaRang) ecosystem. Built with TypeScript & Streamable HTTP, enabling AI agents and developers to query MetaRang docs, APIs, spatial map, 3D assets, iranpsc open-source repos, and verified tokenomics via mcp.metarang.com/mcp.",
-      "role": "unclassified",
-      "primary_stack": [],
-      "entry_points": [],
-      "exposes": [],
-      "consumes": [],
-      "analyzed": false,
-      "last_analyzed_at": null
+      "role": "mcp-and-ai-tooling",
+      "primary_stack": [
+        "Node.js/JS"
+      ],
+      "entry_points": [
+        "src/core/server.ts",
+        "src/index.ts",
+        "src/prompts/index.ts",
+        "src/resources/index.ts",
+        "src/tools/index.ts"
+      ],
+      "exposes": [
+        "MCP tools/endpoints"
+      ],
+      "consumes": [
+        "ci-actions@v2"
+      ],
+      "analyzed": true,
+      "last_analyzed_at": "2026-12-13T06:05:05Z"
     },
     {
       "name": "ai-npc-engine",
       "url": "https://github.com/WORLD-OF-METARANG/ai-npc-engine",
       "default_branch": "main",
       "description": "Backend infrastructure for semi-intelligent NPCs in the MetaRang Metaverse, combining LLM-powered conversation, RAG, speech-to-text, text-to-speech, background task processing, and real-time WebSocket communication with Unity.",
-      "role": "unclassified",
-      "primary_stack": [],
-      "entry_points": [],
-      "exposes": [],
-      "consumes": [],
-      "analyzed": false,
-      "last_analyzed_at": null
+      "role": "ai-npc-runtime",
+      "primary_stack": [
+        "Python"
+      ],
+      "entry_points": [
+        "TTS/main.py",
+        "TTS/tts_server.py",
+        "VC/vc_server.py",
+        "services/llm_server.py",
+        "services/stt_server.py"
+      ],
+      "exposes": [
+        "API/RPC interface"
+      ],
+      "consumes": [
+        "ci-actions@v2"
+      ],
+      "analyzed": true,
+      "last_analyzed_at": "2026-12-13T06:05:05Z"
     },
     {
       "name": "app-reactjs",
       "url": "https://github.com/WORLD-OF-METARANG/app-reactjs",
       "default_branch": "main",
       "description": "this project is part of the Iranian national metaverse, MetaRang, aiming to develop a frontend platform that provides users with optimized, user-friendly access to its features. As part of the Behesht Supply Chain, it focuses on creating an innovative user experience in virtual and parallel worlds.",
-      "role": "unclassified",
-      "primary_stack": [],
-      "entry_points": [],
-      "exposes": [],
-      "consumes": [],
-      "analyzed": false,
-      "last_analyzed_at": null
+      "role": "web-client-react",
+      "primary_stack": [
+        "Next.js",
+        "Node.js/JS",
+        "React"
+      ],
+      "entry_points": [
+        "src/components/GenericList/configs/index.js",
+        "src/components/Modal/index.jsx",
+        "src/layouts/map/index.jsx"
+      ],
+      "exposes": [
+        "Web UI"
+      ],
+      "consumes": [
+        "ci-actions@v2"
+      ],
+      "analyzed": true,
+      "last_analyzed_at": "2026-12-13T06:05:05Z"
     },
     {
       "name": "assets-3d-models",
