@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-13T06:16:12Z",
+  "updated_at": "2026-12-13T06:17:38Z",
   "edges": [
     {
       "id": "edge_04a9db92f277",
@@ -344,6 +344,23 @@
       "updated_at": "2026-12-13T06:13:28Z"
     },
     {
+      "id": "edge_942414546b21",
+      "source": "world-3d-server",
+      "target": "ci-actions",
+      "relation_type": "uses_ci_workflow",
+      "protocol_or_medium": "GitHub Actions reusable workflow",
+      "contracts": [
+        "ci-actions@v2"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        ".github/workflows/metarang-core.yml"
+      ],
+      "confidence": "high",
+      "notes": "Referenced in repository GitHub Actions workflow",
+      "updated_at": "2026-12-13T06:17:38Z"
+    },
+    {
       "id": "edge_9a6ff0fdd02c",
       "source": "task-hub",
       "target": "ui-ux",
@@ -393,6 +410,23 @@
       "confidence": "high",
       "notes": "Referenced in repository GitHub Actions workflow",
       "updated_at": "2026-12-13T06:15:02Z"
+    },
+    {
+      "id": "edge_aaebcd239e62",
+      "source": "token-psd",
+      "target": "ci-actions",
+      "relation_type": "uses_ci_workflow",
+      "protocol_or_medium": "GitHub Actions reusable workflow",
+      "contracts": [
+        "ci-actions@v2"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        ".github/workflows/metarang-core.yml"
+      ],
+      "confidence": "high",
+      "notes": "Referenced in repository GitHub Actions workflow",
+      "updated_at": "2026-12-13T06:17:38Z"
     },
     {
       "id": "edge_ace07bc0151f",
@@ -461,6 +495,40 @@
       "confidence": "high",
       "notes": "Referenced in repository GitHub Actions workflow",
       "updated_at": "2026-12-13T06:16:12Z"
+    },
+    {
+      "id": "edge_bcbf8b514cf3",
+      "source": "ui-ux",
+      "target": "ci-actions",
+      "relation_type": "uses_ci_workflow",
+      "protocol_or_medium": "GitHub Actions reusable workflow",
+      "contracts": [
+        "ci-actions@v2"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        ".github/workflows/metarang-core.yml"
+      ],
+      "confidence": "high",
+      "notes": "Referenced in repository GitHub Actions workflow",
+      "updated_at": "2026-12-13T06:17:38Z"
+    },
+    {
+      "id": "edge_bf704588de22",
+      "source": "world-3d-client",
+      "target": "ci-actions",
+      "relation_type": "uses_ci_workflow",
+      "protocol_or_medium": "GitHub Actions reusable workflow",
+      "contracts": [
+        "ci-actions@v2"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        ".github/workflows/metarang-core.yml"
+      ],
+      "confidence": "high",
+      "notes": "Referenced in repository GitHub Actions workflow",
+      "updated_at": "2026-12-13T06:17:38Z"
     },
     {
       "id": "edge_c9e9d67f9e66",
@@ -648,6 +716,23 @@
       "confidence": "high",
       "notes": "Referenced in repository GitHub Actions workflow",
       "updated_at": "2026-12-13T06:13:28Z"
+    },
+    {
+      "id": "edge_fd165b2d312c",
+      "source": "web-nextjs",
+      "target": "ci-actions",
+      "relation_type": "uses_ci_workflow",
+      "protocol_or_medium": "GitHub Actions reusable workflow",
+      "contracts": [
+        "ci-actions@v2"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        ".github/workflows/metarang-core.yml"
+      ],
+      "confidence": "high",
+      "notes": "Referenced in repository GitHub Actions workflow",
+      "updated_at": "2026-12-13T06:17:38Z"
     }
   ]
 }

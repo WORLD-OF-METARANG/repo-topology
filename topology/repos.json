@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-13T06:16:12Z",
+  "updated_at": "2026-12-13T06:17:38Z",
   "repos": [
     {
       "name": ".github",
@@ -603,12 +603,16 @@
       "default_branch": "main",
       "description": "The foundational Governance Token (PSD) standard for the MetaRang DAO. Implements mathematical staking logic, treasury allocation rights, and distributed computational power for decentralized decision-making.",
       "role": "unclassified",
-      "primary_stack": [],
+      "primary_stack": [
+        "Solidity/Foundry"
+      ],
       "entry_points": [],
       "exposes": [],
-      "consumes": [],
-      "analyzed": false,
-      "last_analyzed_at": null
+      "consumes": [
+        "ci-actions@v2"
+      ],
+      "analyzed": true,
+      "last_analyzed_at": "2026-12-13T06:17:38Z"
     },
     {
       "name": "ui-ux",
@@ -619,9 +623,11 @@
       "primary_stack": [],
       "entry_points": [],
       "exposes": [],
-      "consumes": [],
-      "analyzed": false,
-      "last_analyzed_at": null
+      "consumes": [
+        "ci-actions@v2"
+      ],
+      "analyzed": true,
+      "last_analyzed_at": "2026-12-13T06:17:38Z"
     },
     {
       "name": "web-nextjs",
@@ -629,12 +635,20 @@
       "default_branch": "main",
       "description": "This project is part of the Iranian national metaverse, MetaRang, aimed at developing a frontend platform that offers users access to its features through an optimized and user-friendly interface. As a component of the Behesht Supply Chain, it seeks to deliver a unique and innovative user experience in virtual and parallel worlds.",
       "role": "unclassified",
-      "primary_stack": [],
+      "primary_stack": [
+        "Next.js",
+        "Node.js/JS",
+        "React"
+      ],
       "entry_points": [],
-      "exposes": [],
-      "consumes": [],
-      "analyzed": false,
-      "last_analyzed_at": null
+      "exposes": [
+        "Web UI"
+      ],
+      "consumes": [
+        "ci-actions@v2"
+      ],
+      "analyzed": true,
+      "last_analyzed_at": "2026-12-13T06:17:38Z"
     },
     {
       "name": "world-3d-client",
@@ -642,12 +656,18 @@
       "default_branch": "main",
       "description": "Modular server infrastructure and Unity 3D project for Metaverse Rang, featuring real-time gameplay, identity management, and dedicated server allocation.",
       "role": "unclassified",
-      "primary_stack": [],
+      "primary_stack": [
+        "Unity"
+      ],
       "entry_points": [],
-      "exposes": [],
-      "consumes": [],
-      "analyzed": false,
-      "last_analyzed_at": null
+      "exposes": [
+        "API/RPC interface"
+      ],
+      "consumes": [
+        "ci-actions@v2"
+      ],
+      "analyzed": true,
+      "last_analyzed_at": "2026-12-13T06:17:38Z"
     },
     {
       "name": "world-3d-server",
@@ -657,10 +677,14 @@
       "role": "unclassified",
       "primary_stack": [],
       "entry_points": [],
-      "exposes": [],
-      "consumes": [],
-      "analyzed": false,
-      "last_analyzed_at": null
+      "exposes": [
+        "API/RPC interface"
+      ],
+      "consumes": [
+        "ci-actions@v2"
+      ],
+      "analyzed": true,
+      "last_analyzed_at": "2026-12-13T06:17:38Z"
     }
   ]
 }

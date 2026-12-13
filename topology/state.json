@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "organization": "WORLD-OF-METARANG",
-  "last_updated": "2026-12-13T06:16:12Z",
+  "last_updated": "2026-12-13T06:17:38Z",
   "analyzed_repos": [
     ".github",
     "admin-panel",
@@ -32,14 +32,13 @@
     "sso-core",
     "sso-web",
     "task-hub",
-    "token-psc"
-  ],
-  "pending_repos": [
+    "token-psc",
     "token-psd",
     "ui-ux",
     "web-nextjs",
     "world-3d-client",
     "world-3d-server"
   ],
+  "pending_repos": [],
   "skipped_repos": []
 }
