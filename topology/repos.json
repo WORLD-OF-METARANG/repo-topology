@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-13T06:05:05Z",
+  "updated_at": "2026-12-13T06:06:42Z",
   "repos": [
     {
       "name": ".github",
@@ -120,12 +120,16 @@
       "default_branch": "main",
       "description": "Official open-source 3D assets repository for MetaRang (GLB/KTX2 with automated validation) under CC BY-NC-SA 4.0 Dual-License policy.",
       "role": "unclassified",
-      "primary_stack": [],
+      "primary_stack": [
+        "Python"
+      ],
       "entry_points": [],
       "exposes": [],
-      "consumes": [],
-      "analyzed": false,
-      "last_analyzed_at": null
+      "consumes": [
+        "ci-actions@v2"
+      ],
+      "analyzed": true,
+      "last_analyzed_at": "2026-12-13T06:06:42Z"
     },
     {
       "name": "blockchain-abi",
@@ -136,22 +140,29 @@
       "primary_stack": [],
       "entry_points": [],
       "exposes": [],
-      "consumes": [],
-      "analyzed": false,
-      "last_analyzed_at": null
+      "consumes": [
+        "ci-actions@v2"
+      ],
+      "analyzed": true,
+      "last_analyzed_at": "2026-12-13T06:06:42Z"
     },
     {
       "name": "ci-actions",
       "url": "https://github.com/WORLD-OF-METARANG/ci-actions",
       "default_branch": "main",
       "description": "Centralized Reusable Workflows, Composite Actions & Daily CI Matrix Engine for WORLD-OF-METARANG",
-      "role": "unclassified",
-      "primary_stack": [],
+      "role": "shared-ci-cd",
+      "primary_stack": [
+        "Python"
+      ],
       "entry_points": [],
       "exposes": [],
-      "consumes": [],
-      "analyzed": false,
-      "last_analyzed_at": null
+      "consumes": [
+        "ci-actions@v2",
+        "task-hub"
+      ],
+      "analyzed": true,
+      "last_analyzed_at": "2026-12-13T06:06:42Z"
     },
     {
       "name": "contracts-citizen-levels",
@@ -159,12 +170,16 @@
       "default_branch": "main",
       "description": "The Metaverse Rang Citizen Levels smart contract suite is an advanced, secure, and gas-optimized ecosystem built on OpenZeppelin v5 and Solidity 0.8.24. This system manages user progression across 13 Levels and associated steps, issues Soulbound access keys (ERC-721), reward tokens, multi-tier assets (ERC-1155), and handles Merkle Tree...",
       "role": "unclassified",
-      "primary_stack": [],
+      "primary_stack": [
+        "Solidity/Foundry"
+      ],
       "entry_points": [],
       "exposes": [],
-      "consumes": [],
-      "analyzed": false,
-      "last_analyzed_at": null
+      "consumes": [
+        "ci-actions@v2"
+      ],
+      "analyzed": true,
+      "last_analyzed_at": "2026-12-13T06:06:42Z"
     },
     {
       "name": "contracts-sovereign-assets",
@@ -172,12 +187,17 @@
       "default_branch": "main",
       "description": "Implementation of ERC-721 and ERC-1155 smart contracts for MetaRang's Digital Public Goods. Facilitates true cryptographic ownership of Virtual Land, 3D Assets, and Self-Sovereign Identity (SSI) Citizen IDs without centralized intermediaries.",
       "role": "unclassified",
-      "primary_stack": [],
+      "primary_stack": [
+        "Python",
+        "Solidity/Foundry"
+      ],
       "entry_points": [],
       "exposes": [],
-      "consumes": [],
-      "analyzed": false,
-      "last_analyzed_at": null
+      "consumes": [
+        "ci-actions@v2"
+      ],
+      "analyzed": true,
+      "last_analyzed_at": "2026-12-13T06:06:42Z"
     },
     {
       "name": "core-algorithms",

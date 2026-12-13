@@ -1,0 +1,49 @@
+{
+  "repo": "contracts-citizen-levels",
+  "default_branch": "main",
+  "description": "The Metaverse Rang Citizen Levels smart contract suite is an advanced, secure, and gas-optimized ecosystem built on OpenZeppelin v5 and Solidity 0.8.24. This system manages user progression across 13 Levels and associated steps, issues Soulbound access keys (ERC-721), reward tokens, multi-tier assets (ERC-1155), and handles Merkle Tree...",
+  "local_exists": false,
+  "scanned_at": "2026-12-13T06:06:33Z",
+  "file_count_sample": 33,
+  "sample_paths": [
+    ".github/workflows/metarang-core.yml",
+    "BatchUserStorage.sol",
+    "HadETasarEngine.sol",
+    "LICENSE",
+    "LevelAssets1155.sol",
+    "LevelKeyNFT.sol",
+    "LevelRewardNFT.sol",
+    "MerkleWhitelist.sol",
+    "ProductionLevelSystem.sol",
+    "README.md",
+    "ThirteenLevelAccess.sol",
+    "ThirteenLevelAccessKey_Deployable.sol",
+    "UserStorage.sol",
+    "WhitelistWithLevelsAdvanced.sol",
+    "WhitelistWithLevelsP.sol",
+    "hardhat/hardhat.config.js",
+    "interfaces/IHadETasarPlugins.sol",
+    "mocks/ILevelRewardNFT.sol",
+    "mocks/MockERC20.sol",
+    "mocks/MockHadETasarPlugins.sol",
+    "mocks/MockLevelRewardNFT.sol",
+    "mocks/test/citizenship-mocks.test.js",
+    "mocksMockCitizenshipLevelProvider.sol",
+    "scripts/deploy-core.js",
+    "scripts/deploy-liquidity-v3.js",
+    "slither.config.json",
+    "test/HadETasarEngine.CoreAndPlugins.test.js",
+    "test/PSDToken.test.js",
+    "test/Slither.sh",
+    "test/slither.config.json",
+    "testHadETasarEngine.test.js",
+    "testPSCSystem.t.sol",
+    "tokens/PSDToken.sol"
+  ],
+  "key_files": {
+    "README.md": "<div align=\"center\">\n\n# 🌌 Metaverse Rang — Citizen Levels & PSC Ecosystem\n### **Production-Grade 13-Level Access & Supply Chain Smart Contract Architecture**\n\n[![Solidity](https://img.shields.io/badge/Solidity-%5E0.8.24-383838?style=for-the-badge&logo=solidity&logoColor=white)](https://soliditylang.org/)\n[![OpenZeppelin](https://img.shields.io/badge/OpenZeppelin_v5-Secure-4E5EE4?style=for-the-badge&logo=openzeppelin&logoColor=white)](https://openzeppelin.com/)\n[![Foundry](https://img.shields.io/badge/Tested_with-Foundry-FF5722?style=for-the-badge&logo=fire&logoColor=white)](https://getfoundry.sh/)\n[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)\n\n</div>\n\n---\n\n## 📖 Project Overview\n\nThe **Metaverse Rang Citizen Levels** smart contract suite is an advanced, secure, and gas-optimized ecosystem built on **OpenZeppelin v5** and **Solidity 0.8.24**. This system manages user progression across **13 Levels** and associated steps, issues Soulbound access keys (ERC-721), reward tokens, multi-tier assets (ERC-1155), and handles Merkle Tree whitelist verifications for the **Paradise Supply Chain (PSC)** project.\n\n---\n\n## 🛠️ Ecosystem Architecture & Smart Contract Suite\n\nAll smart contracts in this repository leverage **Custom Errors** for maximum gas efficiency and the **`Ownable2Step`** pattern for secure administrative control:\n\n1. **`LevelRewardNFT.sol`** — Manages level reward NFTs with secure two-step ownership management.\n2. **`LevelKeyNFT.sol`** — Level access keys featuring a secure **Soulbound** structure (non-transferable between wallets).\n3. **`LevelAssets1155.sol`** — Manages multi-tier assets, items, and rewards using standard ERC-1155 with separated asset policies.\n4. **`MerkleWhitelist.sol`** — Merkle Tree-based whitelist verification system for secure registration and distribution.\n5. **`BatchUserStorage.sol`** — Handles bulk user data registration and internal wallet balances in batches.\n6. **`ProductionLevelSystem.sol`** — Core logic engine for user progression across 13 levels and 7 steps based on XP.\n7. **`ThirteenLevelAccess.sol`** — Central hub for access control, ETH payments for key purchases, and level rule configurations.\n8. **`WhitelistWithLevels.sol`** — Initial registration logic and user identification based on IDs and custom codes.\n9. **`ThirteenLevelAccessWithWhitelist.sol`** — Bridge contract connecting the whitelist to NFT reward and key minting modules.\n10. **`WhitelistWithLevelsAdvanced.sol`** — Advanced whitelist implementation supporting dynamic wallet address assignment to user IDs.\n11. **`UserStorage.sol`** — Comprehensive data storage structure for user details, multi-token balances, and 3D gem assets.\n12. **`ThirteenLevelAccessKey_Deployable.sol`** — Unified, optimized, and non-reentrant contract variant optimized for mainnet bytecode limits.\n13. **`PSCSystem.t.sol`** — Comprehensive unit and scenario test suite (powered by Foundry) ensuring absolute system reliability.\n\n---\n\n## ⚙️ Security & Optimizations\n\n* **OpenZeppelin v5 Integration:** Utilizes modern hook functions (`_update`) for robust transfer controls.\n* **Custom Errors:** Completely replaces costly revert string messages with custom errors to drastically minimize gas overhead.\n* **Two-Step Ownership Transfer (`Ownable2Step`):** Prevents accidental ownership transfers to zero or incorrect addresses.\n* **Reentrancy Guards:** Full protection on all financial functions and level key purchasing workflows.\n\n---\n\n## 🚀 Getting Started & Installation\n\nTo set up the project, install dependencies, and run tests using **Foundry** or **Hardhat**:\n\n```bash\n# Clone the repository\ngit clone [https://github.com/ParsaAbolhasani/Metaverse-Rang-Citizen-Levels.git](https://github.com/ParsaAbolhasani/Metaverse-Rang-Citizen-Levels.git)\ncd Metaverse-Rang-Citizen-Levels\n\n# Install OpenZeppelin dependencies\nforge install OpenZeppelin/openzeppelin-contracts\n\n# Compile the contracts\nfor"
+  },
+  "workflows": {
+    ".github/workflows/metarang-core.yml": "# ==============================================================================\n# WORLD-OF-METARANG — Unified Zero-Touch Repository Caller (v2.3.0)\n# Auto-provisioned by WORLD-OF-METARANG Governance App\n# ==============================================================================\nname: MetaRang Unified Governance & CI\n\non:\n  pull_request:\n    branches: [main, staging]\n    types: [opened, edited, synchronize, reopened, labeled]\n  push:\n    branches: [main]\n\npermissions:\n  contents: write\n  pull-requests: write\n  issues: write\n  security-events: write\n\njobs:\n  governance:\n    if: github.event_name == 'pull_request'\n    uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-pr-governance.yml@v2\n\n  auto-ci:\n    if: github.event_name == 'pull_request'\n    uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-auto-ci.yml@v2\n\n  domain-pr-gates:\n    if: github.event_name == 'pull_request'\n    uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-domain-pr-gates.yml@v2\n\n  ai-spec-gate:\n    if: github.event_name == 'pull_request'\n    needs: [governance]\n    uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-ai-spec-gate.yml@v2\n    with:\n      is_hub_tracked: ${{ needs.governance.outputs.is_hub_tracked }}\n      linked_issue_number: ${{ needs.governance.outputs.linked_issue_number }}\n      linked_issue_repo: ${{ needs.governance.outputs.linked_issue_repo }}\n      task_uid: ${{ needs.governance.outputs.task_uid }}\n      citizen_id: ${{ needs.governance.outputs.citizen_id }}\n    secrets:\n      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}\n\n  semantic-release:\n    if: github.event_name == 'push' && github.ref == 'refs/heads/main'\n    uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-semantic-release.yml@v2\n\n  security-gate:\n    if: github.event_name == 'pull_request'\n    uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-security-gate.yml@v2\n    secrets:\n      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}\n\n  issue-guard:"
+  }
+}

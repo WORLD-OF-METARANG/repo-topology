@@ -1,20 +1,20 @@
 {
   "version": "1.0.0",
   "organization": "WORLD-OF-METARANG",
-  "last_updated": "2026-12-13T06:05:05Z",
+  "last_updated": "2026-12-13T06:06:42Z",
   "analyzed_repos": [
     ".github",
     "admin-panel",
     "ai-mcp-server",
     "ai-npc-engine",
-    "app-reactjs"
-  ],
-  "pending_repos": [
+    "app-reactjs",
     "assets-3d-models",
     "blockchain-abi",
     "ci-actions",
     "contracts-citizen-levels",
-    "contracts-sovereign-assets",
+    "contracts-sovereign-assets"
+  ],
+  "pending_repos": [
     "core-algorithms",
     "core-microservices",
     "dao-governance",

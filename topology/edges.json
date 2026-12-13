@@ -1,8 +1,42 @@
 {
   "version": "1.0.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-13T06:05:05Z",
+  "updated_at": "2026-12-13T06:06:42Z",
   "edges": [
+    {
+      "id": "edge_0baaaea928b8",
+      "source": "ci-actions",
+      "target": "assets-3d-models",
+      "relation_type": "embeds_or_integrates",
+      "protocol_or_medium": "repository/config/code reference",
+      "contracts": [
+        "assets-3d-models"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "key_files/README.md"
+      ],
+      "confidence": "medium",
+      "notes": "Referenced in key_files/README.md",
+      "updated_at": "2026-12-13T06:06:42Z"
+    },
+    {
+      "id": "edge_21f0f5cc8c84",
+      "source": "ci-actions",
+      "target": "task-hub",
+      "relation_type": "governs_or_tracks",
+      "protocol_or_medium": "repository/config/code reference",
+      "contracts": [
+        "task-hub"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "key_files/README.md"
+      ],
+      "confidence": "medium",
+      "notes": "Referenced in key_files/README.md",
+      "updated_at": "2026-12-13T06:06:42Z"
+    },
     {
       "id": "edge_4df92e892fa9",
       "source": "ai-mcp-server",
@@ -19,6 +53,125 @@
       "confidence": "high",
       "notes": "Referenced in repository GitHub Actions workflow",
       "updated_at": "2026-12-13T06:05:05Z"
+    },
+    {
+      "id": "edge_5e1816ff2512",
+      "source": "assets-3d-models",
+      "target": "ci-actions",
+      "relation_type": "uses_ci_workflow",
+      "protocol_or_medium": "GitHub Actions reusable workflow",
+      "contracts": [
+        "ci-actions@v2"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        ".github/workflows/metarang-core.yml"
+      ],
+      "confidence": "high",
+      "notes": "Referenced in repository GitHub Actions workflow",
+      "updated_at": "2026-12-13T06:06:42Z"
+    },
+    {
+      "id": "edge_7a11f4f41d22",
+      "source": "ci-actions",
+      "target": "ui-ux",
+      "relation_type": "embeds_or_integrates",
+      "protocol_or_medium": "repository/config/code reference",
+      "contracts": [
+        "ui-ux"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "key_files/README.md"
+      ],
+      "confidence": "medium",
+      "notes": "Referenced in key_files/README.md",
+      "updated_at": "2026-12-13T06:06:42Z"
+    },
+    {
+      "id": "edge_ace07bc0151f",
+      "source": "ci-actions",
+      "target": "ci-actions",
+      "relation_type": "uses_ci_workflow",
+      "protocol_or_medium": "GitHub Actions reusable workflow",
+      "contracts": [
+        "ci-actions@v2"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        ".github/workflows/reusable-security-gate.yml"
+      ],
+      "confidence": "high",
+      "notes": "Referenced in repository GitHub Actions workflow",
+      "updated_at": "2026-12-13T06:06:42Z"
+    },
+    {
+      "id": "edge_b6a667c7e903",
+      "source": "blockchain-abi",
+      "target": "ci-actions",
+      "relation_type": "uses_ci_workflow",
+      "protocol_or_medium": "GitHub Actions reusable workflow",
+      "contracts": [
+        "ci-actions@v2"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        ".github/workflows/metarang-core.yml"
+      ],
+      "confidence": "high",
+      "notes": "Referenced in repository GitHub Actions workflow",
+      "updated_at": "2026-12-13T06:06:42Z"
+    },
+    {
+      "id": "edge_c9e9d67f9e66",
+      "source": "contracts-citizen-levels",
+      "target": "ci-actions",
+      "relation_type": "uses_ci_workflow",
+      "protocol_or_medium": "GitHub Actions reusable workflow",
+      "contracts": [
+        "ci-actions@v2"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        ".github/workflows/metarang-core.yml"
+      ],
+      "confidence": "high",
+      "notes": "Referenced in repository GitHub Actions workflow",
+      "updated_at": "2026-12-13T06:06:42Z"
+    },
+    {
+      "id": "edge_cc9a847d26d7",
+      "source": "ci-actions",
+      "target": "ci-actions",
+      "relation_type": "uses_ci_workflow",
+      "protocol_or_medium": "GitHub Actions reusable workflow",
+      "contracts": [
+        "ci-actions@v2"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        ".github/workflows/metarang-core.yml"
+      ],
+      "confidence": "high",
+      "notes": "Referenced in repository GitHub Actions workflow",
+      "updated_at": "2026-12-13T06:06:42Z"
+    },
+    {
+      "id": "edge_d2376c85a5fc",
+      "source": "ci-actions",
+      "target": "ci-actions",
+      "relation_type": "uses_ci_workflow",
+      "protocol_or_medium": "GitHub Actions reusable workflow",
+      "contracts": [
+        "ci-actions@v2"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        ".github/workflows/daily-matrix-audit.yml"
+      ],
+      "confidence": "high",
+      "notes": "Referenced in repository GitHub Actions workflow",
+      "updated_at": "2026-12-13T06:06:42Z"
     },
     {
       "id": "edge_dd115bd81ada",
@@ -53,6 +206,23 @@
       "confidence": "high",
       "notes": "Referenced in repository GitHub Actions workflow",
       "updated_at": "2026-12-13T06:05:05Z"
+    },
+    {
+      "id": "edge_e208ebfc2b09",
+      "source": "contracts-sovereign-assets",
+      "target": "ci-actions",
+      "relation_type": "uses_ci_workflow",
+      "protocol_or_medium": "GitHub Actions reusable workflow",
+      "contracts": [
+        "ci-actions@v2"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        ".github/workflows/metarang-core.yml"
+      ],
+      "confidence": "high",
+      "notes": "Referenced in repository GitHub Actions workflow",
+      "updated_at": "2026-12-13T06:06:42Z"
     },
     {
       "id": "edge_ed71b702e862",
