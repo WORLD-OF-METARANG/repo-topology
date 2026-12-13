@@ -1,0 +1,29 @@
+{
+  "repo": ".github",
+  "default_branch": "main",
+  "description": "",
+  "local_exists": true,
+  "scanned_at": "2026-12-13T06:03:00Z",
+  "file_count_sample": 15,
+  "sample_paths": [
+    ".github/ISSUE_TEMPLATE/bug_report.yml",
+    ".github/ISSUE_TEMPLATE/config.yml",
+    "CODE_OF_CONDUCT.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "PULL_REQUEST_TEMPLATE.md",
+    "README.md",
+    "SECURITY.md",
+    "governance/org-teams.json",
+    "governance/repo-migration-map.json",
+    "profile/README.md",
+    "scripts/bootstrap_org_teams.py",
+    "scripts/configure_repo_standards.py",
+    "scripts/verify_releases_after_transfer.py",
+    "templates/metarang-core.yml"
+  ],
+  "key_files": {
+    "README.md": "# 🏛️ WORLD-OF-METARANG/.github — Organization Governance & Zero-Touch CI/CD Core\n\nThis special repository automatically applies community health files (`CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `PULL_REQUEST_TEMPLATE.md`) and hosts all centralized **Reusable Workflows** for every repository under [`WORLD-OF-METARANG`](https://github.com/WORLD-OF-METARANG).\n\n## Contents\n- `profile/README.md` — Bilingual (EN + FA) official organization profile\n- `.github/workflows/reusable-pr-governance.yml` — Conventional Commits, `Citizen-ID: HM-xxxxxxx` & DCO Hard Gate\n- `.github/workflows/reusable-auto-ci.yml` — Zero-Touch Auto-Detect Stack CI (Next.js/React, Go, Laravel, Foundry, Python, JSON/GeoJSON)\n- `.github/workflows/reusable-ai-spec-gate.yml` — Gemini AI Spec Hard Gate & KPI report generator\n- `.github/workflows/reusable-semantic-release.yml` — Automated SemVer & GitHub Releases\n- `templates/metarang-core.yml` — Thin caller workflow deployed into every repository\n- `governance/org-teams.json` — Nested Parent → Child team hierarchy & RBAC\n- `governance/repo-migration-map.json` — Complete 29-repo migration & short international naming blueprint\n- `scripts/` — Automated scripts to create nested teams, verify Releases, and standardize repos on GitHub Free\n"
+  },
+  "workflows": {}
+}
