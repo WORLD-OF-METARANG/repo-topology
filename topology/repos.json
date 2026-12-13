@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-13T06:15:02Z",
+  "updated_at": "2026-12-13T06:16:12Z",
   "repos": [
     {
       "name": ".github",
@@ -490,12 +490,22 @@
       "default_branch": "main",
       "description": "Next.js storefront and admin UI for 3D RGB (سه بعدی متا) — a Persian digital marketplace for 3D models, avatars, textures, and related design assets.",
       "role": "unclassified",
-      "primary_stack": [],
+      "primary_stack": [
+        "3D Assets",
+        "Next.js",
+        "Node.js/JS",
+        "React"
+      ],
       "entry_points": [],
-      "exposes": [],
-      "consumes": [],
-      "analyzed": false,
-      "last_analyzed_at": null
+      "exposes": [
+        "API/RPC interface",
+        "Web UI"
+      ],
+      "consumes": [
+        "ci-actions@v2"
+      ],
+      "analyzed": true,
+      "last_analyzed_at": "2026-12-13T06:16:12Z"
     },
     {
       "name": "sso-core",
@@ -503,12 +513,28 @@
       "default_branch": "main",
       "description": "Go-based identity and single sign-on service, designed to interoperate with the sibling Laravel SSO and its Passport conventions. The Persian RTL user interface is maintained separately in SSO-Paradise-Supply-Chain-Go-Front. No Node.js installation or frontend checkout is needed to build, test or deploy this backend.",
       "role": "unclassified",
-      "primary_stack": [],
-      "entry_points": [],
-      "exposes": [],
-      "consumes": [],
-      "analyzed": false,
-      "last_analyzed_at": null
+      "primary_stack": [
+        "Go",
+        "Python"
+      ],
+      "entry_points": [
+        "cmd/api/main.go",
+        "cmd/import/main.go",
+        "cmd/manage/main.go",
+        "cmd/migrate/main.go",
+        "cmd/seed-local/main.go",
+        "cmd/testdb/main.go",
+        "cmd/worker/main.go",
+        "internal/transport/httpapi/server.go"
+      ],
+      "exposes": [
+        "API/RPC interface"
+      ],
+      "consumes": [
+        "ci-actions@v2"
+      ],
+      "analyzed": true,
+      "last_analyzed_at": "2026-12-13T06:16:12Z"
     },
     {
       "name": "sso-web",
@@ -516,25 +542,43 @@
       "default_branch": "main",
       "description": "The independent, Persian RTL Next.js frontend for SSO Paradise Supply Chain (Go). It preserves the pages, visual assets and interaction patterns of the original web application while keeping the Go API in a separate repository.",
       "role": "unclassified",
-      "primary_stack": [],
+      "primary_stack": [
+        "Next.js",
+        "Node.js/JS",
+        "React"
+      ],
       "entry_points": [],
-      "exposes": [],
-      "consumes": [],
-      "analyzed": false,
-      "last_analyzed_at": null
+      "exposes": [
+        "API/RPC interface",
+        "Web UI"
+      ],
+      "consumes": [
+        "ci-actions@v2"
+      ],
+      "analyzed": true,
+      "last_analyzed_at": "2026-12-13T06:16:12Z"
     },
     {
       "name": "task-hub",
       "url": "https://github.com/WORLD-OF-METARANG/task-hub",
       "default_branch": "main",
       "description": "Central Open-Source Task Hub, Template Archive, 7 Scientific Domains, KPI Scoring & Automated International Resume Ledger for WORLD-OF-METARANG.",
-      "role": "unclassified",
-      "primary_stack": [],
-      "entry_points": [],
-      "exposes": [],
-      "consumes": [],
-      "analyzed": false,
-      "last_analyzed_at": null
+      "role": "task-governance-hub",
+      "primary_stack": [
+        "Python"
+      ],
+      "entry_points": [
+        "worker/src/index.js"
+      ],
+      "exposes": [
+        "API/RPC interface"
+      ],
+      "consumes": [
+        "ci-actions@v2",
+        "task-hub"
+      ],
+      "analyzed": true,
+      "last_analyzed_at": "2026-12-13T06:16:12Z"
     },
     {
       "name": "token-psc",
@@ -542,12 +586,16 @@
       "default_branch": "main",
       "description": "PSC (Paradise Supply Chain) is a production‑ready ERC‑20 token built for modern supply chain ecosystems. Unlike traditional token models with static vesting schedules, PSC implements a sustainable annual release algorithm that ensures long‑term stability, gradual liquidity, and aligned incentives for all stakeholders.",
       "role": "unclassified",
-      "primary_stack": [],
+      "primary_stack": [
+        "Solidity/Foundry"
+      ],
       "entry_points": [],
       "exposes": [],
-      "consumes": [],
-      "analyzed": false,
-      "last_analyzed_at": null
+      "consumes": [
+        "ci-actions@v2"
+      ],
+      "analyzed": true,
+      "last_analyzed_at": "2026-12-13T06:16:12Z"
     },
     {
       "name": "token-psd",

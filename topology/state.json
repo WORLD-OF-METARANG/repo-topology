@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "organization": "WORLD-OF-METARANG",
-  "last_updated": "2026-12-13T06:15:02Z",
+  "last_updated": "2026-12-13T06:16:12Z",
   "analyzed_repos": [
     ".github",
     "admin-panel",
@@ -27,14 +27,14 @@
     "metarang-media",
     "repo-topology",
     "security-http3-api",
-    "shop-3d-api"
-  ],
-  "pending_repos": [
+    "shop-3d-api",
     "shop-3d-web",
     "sso-core",
     "sso-web",
     "task-hub",
-    "token-psc",
+    "token-psc"
+  ],
+  "pending_repos": [
     "token-psd",
     "ui-ux",
     "web-nextjs",
