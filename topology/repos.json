@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-13T06:06:42Z",
+  "updated_at": "2026-12-13T06:08:12Z",
   "repos": [
     {
       "name": ".github",
@@ -208,9 +208,12 @@
       "primary_stack": [],
       "entry_points": [],
       "exposes": [],
-      "consumes": [],
-      "analyzed": false,
-      "last_analyzed_at": null
+      "consumes": [
+        "ci-actions@v2",
+        "task-hub"
+      ],
+      "analyzed": true,
+      "last_analyzed_at": "2026-12-13T06:08:12Z"
     },
     {
       "name": "core-microservices",
@@ -219,11 +222,21 @@
       "description": "High-performance Go microservice architecture for Metaverse Rang, delivering scalable gRPC/WebSocket transport, real-time sync, and distributed backend services.",
       "role": "unclassified",
       "primary_stack": [],
-      "entry_points": [],
-      "exposes": [],
-      "consumes": [],
-      "analyzed": false,
-      "last_analyzed_at": null
+      "entry_points": [
+        "scripts/gen-openapi/main.go",
+        "services/auth-service/cmd/server/main.go",
+        "services/auth-service/internal/handler/http_server.go",
+        "services/buildings-service/cmd/server/main.go",
+        "services/buildings-service/internal/handler/http_server.go"
+      ],
+      "exposes": [
+        "API/RPC interface"
+      ],
+      "consumes": [
+        "ci-actions@v2"
+      ],
+      "analyzed": true,
+      "last_analyzed_at": "2026-12-13T06:08:12Z"
     },
     {
       "name": "dao-governance",
@@ -231,12 +244,19 @@
       "default_branch": "main",
       "description": "Decentralized Autonomous Organization (DAO) smart contracts and governance infrastructure for Metaverse Rang, enabling citizen proposal management and transparent on-chain public voting.",
       "role": "unclassified",
-      "primary_stack": [],
-      "entry_points": [],
+      "primary_stack": [
+        "Cloudflare Workers",
+        "Node.js/JS"
+      ],
+      "entry_points": [
+        "workers/index.ts"
+      ],
       "exposes": [],
-      "consumes": [],
-      "analyzed": false,
-      "last_analyzed_at": null
+      "consumes": [
+        "ci-actions@v2"
+      ],
+      "analyzed": true,
+      "last_analyzed_at": "2026-12-13T06:08:12Z"
     },
     {
       "name": "defi-uniswap-liquidity",
@@ -244,12 +264,16 @@
       "default_branch": "main",
       "description": "Production-grade automation suite designed to programmatically deploy, initialize, and bootstrap liquidity for the Paradise Supply Chain (PSC) token (200,000,000 Total Supply) against WETH on Uniswap V3 (Arbitrum One) with direct institutional custody to Gnosis Safe (2-of-3).",
       "role": "unclassified",
-      "primary_stack": [],
+      "primary_stack": [
+        "Solidity/Foundry"
+      ],
       "entry_points": [],
       "exposes": [],
-      "consumes": [],
-      "analyzed": false,
-      "last_analyzed_at": null
+      "consumes": [
+        "ci-actions@v2"
+      ],
+      "analyzed": true,
+      "last_analyzed_at": "2026-12-13T06:08:12Z"
     },
     {
       "name": "faqhub-api",
@@ -257,12 +281,19 @@
       "default_branch": "main",
       "description": "Laravel 13 & PHP 8.4 backend API for MetaRang FaqHub featuring Q&A management, tagging, voting, moderation, and citizen-level verification.",
       "role": "unclassified",
-      "primary_stack": [],
+      "primary_stack": [
+        "Node.js/JS",
+        "PHP"
+      ],
       "entry_points": [],
-      "exposes": [],
-      "consumes": [],
-      "analyzed": false,
-      "last_analyzed_at": null
+      "exposes": [
+        "API/RPC interface"
+      ],
+      "consumes": [
+        "ci-actions@v2"
+      ],
+      "analyzed": true,
+      "last_analyzed_at": "2026-12-13T06:08:12Z"
     },
     {
       "name": "faqhub-web",

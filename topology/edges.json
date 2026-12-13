@@ -1,8 +1,42 @@
 {
   "version": "1.0.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-13T06:06:42Z",
+  "updated_at": "2026-12-13T06:08:12Z",
   "edges": [
+    {
+      "id": "edge_04a9db92f277",
+      "source": "core-algorithms",
+      "target": "ci-actions",
+      "relation_type": "uses_ci_workflow",
+      "protocol_or_medium": "GitHub Actions reusable workflow",
+      "contracts": [
+        "ci-actions@v2"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        ".github/workflows/metarang-core.yml"
+      ],
+      "confidence": "high",
+      "notes": "Referenced in repository GitHub Actions workflow",
+      "updated_at": "2026-12-13T06:08:12Z"
+    },
+    {
+      "id": "edge_06cda0214ec1",
+      "source": "core-microservices",
+      "target": "ci-actions",
+      "relation_type": "uses_ci_workflow",
+      "protocol_or_medium": "GitHub Actions reusable workflow",
+      "contracts": [
+        "ci-actions@v2"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        ".github/workflows/metarang-core.yml"
+      ],
+      "confidence": "high",
+      "notes": "Referenced in repository GitHub Actions workflow",
+      "updated_at": "2026-12-13T06:08:12Z"
+    },
     {
       "id": "edge_0baaaea928b8",
       "source": "ci-actions",
@@ -21,6 +55,23 @@
       "updated_at": "2026-12-13T06:06:42Z"
     },
     {
+      "id": "edge_0bae054b9376",
+      "source": "dao-governance",
+      "target": "ci-actions",
+      "relation_type": "uses_ci_workflow",
+      "protocol_or_medium": "GitHub Actions reusable workflow",
+      "contracts": [
+        "ci-actions@v2"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        ".github/workflows/metarang-core.yml"
+      ],
+      "confidence": "high",
+      "notes": "Referenced in repository GitHub Actions workflow",
+      "updated_at": "2026-12-13T06:08:12Z"
+    },
+    {
       "id": "edge_21f0f5cc8c84",
       "source": "ci-actions",
       "target": "task-hub",
@@ -36,6 +87,23 @@
       "confidence": "medium",
       "notes": "Referenced in key_files/README.md",
       "updated_at": "2026-12-13T06:06:42Z"
+    },
+    {
+      "id": "edge_3a4b10aa847b",
+      "source": "faqhub-api",
+      "target": "ci-actions",
+      "relation_type": "uses_ci_workflow",
+      "protocol_or_medium": "GitHub Actions reusable workflow",
+      "contracts": [
+        "ci-actions@v2"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        ".github/workflows/metarang-core.yml"
+      ],
+      "confidence": "high",
+      "notes": "Referenced in repository GitHub Actions workflow",
+      "updated_at": "2026-12-13T06:08:12Z"
     },
     {
       "id": "edge_4df92e892fa9",
@@ -89,6 +157,23 @@
       "updated_at": "2026-12-13T06:06:42Z"
     },
     {
+      "id": "edge_9ee0f75cae68",
+      "source": "core-algorithms",
+      "target": "task-hub",
+      "relation_type": "governs_or_tracks",
+      "protocol_or_medium": "repository/config/code reference",
+      "contracts": [
+        "task-hub"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "key_files/README.md"
+      ],
+      "confidence": "medium",
+      "notes": "Referenced in key_files/README.md",
+      "updated_at": "2026-12-13T06:08:12Z"
+    },
+    {
       "id": "edge_ace07bc0151f",
       "source": "ci-actions",
       "target": "ci-actions",
@@ -104,6 +189,23 @@
       "confidence": "high",
       "notes": "Referenced in repository GitHub Actions workflow",
       "updated_at": "2026-12-13T06:06:42Z"
+    },
+    {
+      "id": "edge_b4005ded12dc",
+      "source": "defi-uniswap-liquidity",
+      "target": "ci-actions",
+      "relation_type": "uses_ci_workflow",
+      "protocol_or_medium": "GitHub Actions reusable workflow",
+      "contracts": [
+        "ci-actions@v2"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        ".github/workflows/metarang-core.yml"
+      ],
+      "confidence": "high",
+      "notes": "Referenced in repository GitHub Actions workflow",
+      "updated_at": "2026-12-13T06:08:12Z"
     },
     {
       "id": "edge_b6a667c7e903",
@@ -138,6 +240,23 @@
       "confidence": "high",
       "notes": "Referenced in repository GitHub Actions workflow",
       "updated_at": "2026-12-13T06:06:42Z"
+    },
+    {
+      "id": "edge_cc6a11161b90",
+      "source": "core-algorithms",
+      "target": "ci-actions",
+      "relation_type": "embeds_or_integrates",
+      "protocol_or_medium": "repository/config/code reference",
+      "contracts": [
+        "ci-actions"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "key_files/README.md"
+      ],
+      "confidence": "medium",
+      "notes": "Referenced in key_files/README.md",
+      "updated_at": "2026-12-13T06:08:12Z"
     },
     {
       "id": "edge_cc9a847d26d7",

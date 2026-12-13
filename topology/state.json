@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "organization": "WORLD-OF-METARANG",
-  "last_updated": "2026-12-13T06:06:42Z",
+  "last_updated": "2026-12-13T06:08:12Z",
   "analyzed_repos": [
     ".github",
     "admin-panel",
@@ -12,14 +12,14 @@
     "blockchain-abi",
     "ci-actions",
     "contracts-citizen-levels",
-    "contracts-sovereign-assets"
-  ],
-  "pending_repos": [
+    "contracts-sovereign-assets",
     "core-algorithms",
     "core-microservices",
     "dao-governance",
     "defi-uniswap-liquidity",
-    "faqhub-api",
+    "faqhub-api"
+  ],
+  "pending_repos": [
     "faqhub-web",
     "geo-maps",
     "github-bale-router",

@@ -1,0 +1,29 @@
+{
+  "repo": "core-algorithms",
+  "default_branch": "main",
+  "description": "",
+  "local_exists": true,
+  "scanned_at": "2026-12-13T06:07:39Z",
+  "file_count_sample": 13,
+  "sample_paths": [
+    ".github/ISSUE_TEMPLATE/algorithm-spec.yml",
+    ".github/ISSUE_TEMPLATE/config.yml",
+    ".github/workflows/metarang-core.yml",
+    ".gitignore",
+    "01-tokenomics-economy/README.md",
+    "02-real-estate-vod/README.md",
+    "03-governance-had-e-tasar/README.md",
+    "04-citizen-levels-reputation/README.md",
+    "05-family-dynasty-minors/README.md",
+    "06-ai-npc-automation/README.md",
+    "07-security-compliance/README.md",
+    "08-spatial-3d-ecosystem/README.md",
+    "README.md"
+  ],
+  "key_files": {
+    "README.md": "# WORLD-OF-METARANG — Core Algorithms (`core-algorithms`)\n\nمرجع رسمی، شفاف و استاندارد برای طراحی، مستندسازی ریاضی، ممیزی امنیتی و نسخه‌گذاری تمام الگوریتم‌های اکوسیستم **متارنگ (MetaRang)**.\n\n## طبقه‌بندی ۸ حوزه اصلی الگوریتم‌ها\n\n| کد | پوشه | دامنه و الگوریتم‌های کلیدی |\n| :--- | :--- | :--- |\n| **ALG-01** | `01-tokenomics-economy` | توکنومیکس PSC/PSD، مدل چندارزی، استخر نقدینگی Uniswap V3، ضد MEV، سود ساعت‌شمار و سود سپرده‌گذاری |\n| **ALG-02** | `02-real-estate-vod` | قیمت‌گذاری VOD، کف قیمت پیش‌فرض، پیشنهاد قیمت، مزایده/مناقصه/کارنیک، تفکیک و یکپارچه‌سازی زمین |\n| **ALG-03** | `03-governance-had-e-tasar` | الگوریتم حد تأثیر (Had-e-Tasar)، تصمیمات عمومی، حق ممانعت، شمارش آرا و سیستم ضدتبانی |\n| **ALG-04** | `04-citizen-levels-reputation` | ۱۳ سطح شهروندی، کسب امتیاز، واحد رضایت، هدایای همراه، قیمت‌گذاری شناسه‌های رند و کلیدها |\n| **ALG-05** | `05-family-dynasty-minors` | سلسله خانوادگی، پاداش معرفی اعضا، انتقال ملک سلسله و محدودسازی افراد زیر ۱۸ سال |\n| **ALG-06** | `06-ai-npc-automation` | آواتارهای NPC (LLM/RAG)، هوش مصنوعی مدیر/کارمند، تصمیم‌گیری اتوماتیک و مدیریت IoT |\n| **ALG-07** | `07-security-compliance` | مدل تهدید، احراز هویت (KYC/DID)، قفل امنیت حساب، محدودیت‌های معاملاتی و گزارش تخلف |\n| **ALG-08** | `08-spatial-3d-ecosystem` | دیتای مصرفی سازه‌ها، کوپن‌های ورود سه‌بعدی، اتحادها و آزادسازی آبادی‌ها |\n\n## چرخه ثبت و تصویب الگوریتم\n1. ثبت پیشنهاد یا مستند الگوریتم از طریق فرم **Algorithm Specification** در تب Issues.\n2. بررسی ریاضی، امنیتی و اتصال تسک‌های اجرایی به مخزن `WORLD-OF-METARANG/task-hub`.\n3. ارسال Pull Request در پوشه مربوطه و عبور از گیت‌های `ci-actions@v2`.\n"
+  },
+  "workflows": {
+    ".github/workflows/metarang-core.yml": "# ==============================================================================\n# WORLD-OF-METARANG — Unified Zero-Touch Repository Caller (v2.3.0)\n# Auto-provisioned by WORLD-OF-METARANG Governance App\n# ==============================================================================\nname: MetaRang Unified Governance & CI\n\non:\n  pull_request:\n    branches: [main, staging]\n    types: [opened, edited, synchronize, reopened, labeled]\n  push:\n    branches: [main]\n\npermissions:\n  contents: write\n  pull-requests: write\n  issues: write\n  security-events: write\n\njobs:\n  governance:\n    if: github.event_name == 'pull_request'\n    uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-pr-governance.yml@v2\n\n  auto-ci:\n    if: github.event_name == 'pull_request'\n    uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-auto-ci.yml@v2\n\n  domain-pr-gates:\n    if: github.event_name == 'pull_request'\n    uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-domain-pr-gates.yml@v2\n\n  ai-spec-gate:\n    if: github.event_name == 'pull_request'\n    needs: [governance]\n    uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-ai-spec-gate.yml@v2\n    with:\n      is_hub_tracked: ${{ needs.governance.outputs.is_hub_tracked }}\n      linked_issue_number: ${{ needs.governance.outputs.linked_issue_number }}\n      linked_issue_repo: ${{ needs.governance.outputs.linked_issue_repo }}\n      task_uid: ${{ needs.governance.outputs.task_uid }}\n      citizen_id: ${{ needs.governance.outputs.citizen_id }}\n    secrets:\n      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}\n\n  semantic-release:\n    if: github.event_name == 'push' && github.ref == 'refs/heads/main'\n    uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-semantic-release.yml@v2\n\n  security-gate:\n    if: github.event_name == 'pull_request'\n    uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-security-gate.yml@v2\n    secrets:\n      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}\n\n  issue-guard:"
+  }
+}
