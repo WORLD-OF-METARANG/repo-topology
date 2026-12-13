@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-13T06:13:28Z",
+  "updated_at": "2026-12-13T06:15:02Z",
   "edges": [
     {
       "id": "edge_04a9db92f277",
@@ -72,6 +72,23 @@
       "updated_at": "2026-12-13T06:08:12Z"
     },
     {
+      "id": "edge_1addb02421ae",
+      "source": "metarang-media",
+      "target": "ci-actions",
+      "relation_type": "uses_ci_workflow",
+      "protocol_or_medium": "GitHub Actions reusable workflow",
+      "contracts": [
+        "ci-actions@v2"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        ".github/workflows/metarang-core.yml"
+      ],
+      "confidence": "high",
+      "notes": "Referenced in repository GitHub Actions workflow",
+      "updated_at": "2026-12-13T06:15:02Z"
+    },
+    {
       "id": "edge_1fd44a78248c",
       "source": "github-bale-router",
       "target": "ci-actions",
@@ -104,6 +121,23 @@
       "confidence": "medium",
       "notes": "Referenced in key_files/README.md",
       "updated_at": "2026-12-13T06:06:42Z"
+    },
+    {
+      "id": "edge_31b7e1a312b1",
+      "source": "shop-3d-api",
+      "target": "ci-actions",
+      "relation_type": "uses_ci_workflow",
+      "protocol_or_medium": "GitHub Actions reusable workflow",
+      "contracts": [
+        "ci-actions@v2"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        ".github/workflows/metarang-core.yml"
+      ],
+      "confidence": "high",
+      "notes": "Referenced in repository GitHub Actions workflow",
+      "updated_at": "2026-12-13T06:15:02Z"
     },
     {
       "id": "edge_3a4b10aa847b",
@@ -174,6 +208,23 @@
       "updated_at": "2026-12-13T06:13:28Z"
     },
     {
+      "id": "edge_75d67a967237",
+      "source": "map-web",
+      "target": "ci-actions",
+      "relation_type": "uses_ci_workflow",
+      "protocol_or_medium": "GitHub Actions reusable workflow",
+      "contracts": [
+        "ci-actions@v2"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        ".github/workflows/metarang-core.yml"
+      ],
+      "confidence": "high",
+      "notes": "Referenced in repository GitHub Actions workflow",
+      "updated_at": "2026-12-13T06:15:02Z"
+    },
+    {
       "id": "edge_7a11f4f41d22",
       "source": "ci-actions",
       "target": "ui-ux",
@@ -189,6 +240,23 @@
       "confidence": "medium",
       "notes": "Referenced in key_files/README.md",
       "updated_at": "2026-12-13T06:06:42Z"
+    },
+    {
+      "id": "edge_7d01ba390ff0",
+      "source": "repo-topology",
+      "target": "ci-actions",
+      "relation_type": "uses_ci_workflow",
+      "protocol_or_medium": "GitHub Actions reusable workflow",
+      "contracts": [
+        "ci-actions@v2"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        ".github/workflows/metarang-core.yml"
+      ],
+      "confidence": "high",
+      "notes": "Referenced in repository GitHub Actions workflow",
+      "updated_at": "2026-12-13T06:15:02Z"
     },
     {
       "id": "edge_9310e14ddd40",
@@ -223,6 +291,23 @@
       "confidence": "medium",
       "notes": "Referenced in key_files/README.md",
       "updated_at": "2026-12-13T06:08:12Z"
+    },
+    {
+      "id": "edge_a594d5e4c7a4",
+      "source": "security-http3-api",
+      "target": "ci-actions",
+      "relation_type": "uses_ci_workflow",
+      "protocol_or_medium": "GitHub Actions reusable workflow",
+      "contracts": [
+        "ci-actions@v2"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        ".github/workflows/metarang-core.yml"
+      ],
+      "confidence": "high",
+      "notes": "Referenced in repository GitHub Actions workflow",
+      "updated_at": "2026-12-13T06:15:02Z"
     },
     {
       "id": "edge_ace07bc0151f",

@@ -1,0 +1,43 @@
+{
+  "repo": "repo-topology",
+  "default_branch": "main",
+  "description": "Cross-repository architecture graph, dependency edges, and incremental discovery state for WORLD-OF-METARANG",
+  "local_exists": true,
+  "scanned_at": "2026-12-13T06:14:45Z",
+  "file_count_sample": 29,
+  "sample_paths": [
+    ".github/workflows/metarang-core.yml",
+    "TOPOLOGY_SPEC.md",
+    "schemas/edges.schema.json",
+    "scripts/analyze_snapshots.py",
+    "scripts/init_repo_list.py",
+    "scripts/scan_repo_batch.py",
+    "topology/edges.json",
+    "topology/repos.json",
+    "topology/snapshots/.github.json",
+    "topology/snapshots/admin-panel.json",
+    "topology/snapshots/ai-mcp-server.json",
+    "topology/snapshots/ai-npc-engine.json",
+    "topology/snapshots/app-reactjs.json",
+    "topology/snapshots/assets-3d-models.json",
+    "topology/snapshots/blockchain-abi.json",
+    "topology/snapshots/ci-actions.json",
+    "topology/snapshots/contracts-citizen-levels.json",
+    "topology/snapshots/contracts-sovereign-assets.json",
+    "topology/snapshots/core-algorithms.json",
+    "topology/snapshots/core-microservices.json",
+    "topology/snapshots/dao-governance.json",
+    "topology/snapshots/defi-uniswap-liquidity.json",
+    "topology/snapshots/faqhub-api.json",
+    "topology/snapshots/faqhub-web.json",
+    "topology/snapshots/geo-maps.json",
+    "topology/snapshots/github-bale-router.json",
+    "topology/snapshots/i18n-engine.json",
+    "topology/snapshots/map-api.json",
+    "topology/state.json"
+  ],
+  "key_files": {},
+  "workflows": {
+    ".github/workflows/metarang-core.yml": "# ==============================================================================\n# WORLD-OF-METARANG — Unified Zero-Touch Repository Caller (v2.3.0)\n# Auto-provisioned by WORLD-OF-METARANG Governance App\n# ==============================================================================\nname: MetaRang Unified Governance & CI\n\non:\n  pull_request:\n    branches: [main, staging]\n    types: [opened, edited, synchronize, reopened, labeled]\n  push:\n    branches: [main]\n\npermissions:\n  contents: write\n  pull-requests: write\n  issues: write\n  security-events: write\n\njobs:\n  governance:\n    if: github.event_name == 'pull_request'\n    uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-pr-governance.yml@v2\n\n  auto-ci:\n    if: github.event_name == 'pull_request'\n    uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-auto-ci.yml@v2\n\n  domain-pr-gates:\n    if: github.event_name == 'pull_request'\n    uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-domain-pr-gates.yml@v2\n\n  ai-spec-gate:\n    if: github.event_name == 'pull_request'\n    needs: [governance]\n    uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-ai-spec-gate.yml@v2\n    with:\n      is_hub_tracked: ${{ needs.governance.outputs.is_hub_tracked }}\n      linked_issue_number: ${{ needs.governance.outputs.linked_issue_number }}\n      linked_issue_repo: ${{ needs.governance.outputs.linked_issue_repo }}\n      task_uid: ${{ needs.governance.outputs.task_uid }}\n      citizen_id: ${{ needs.governance.outputs.citizen_id }}\n    secrets:\n      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}\n\n  semantic-release:\n    if: github.event_name == 'push' && github.ref == 'refs/heads/main'\n    uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-semantic-release.yml@v2\n"
+  }
+}

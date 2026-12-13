@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-13T06:13:28Z",
+  "updated_at": "2026-12-13T06:15:02Z",
   "repos": [
     {
       "name": ".github",
@@ -397,12 +397,22 @@
       "default_branch": "main",
       "description": "Standalone MapLibre and Three.js frontend for Meli MAP. The map style, vector TileJSON, and FBX models are kept in this repository; map tiles and fonts are requested from the separately deployed backend API.",
       "role": "unclassified",
-      "primary_stack": [],
-      "entry_points": [],
-      "exposes": [],
-      "consumes": [],
-      "analyzed": false,
-      "last_analyzed_at": null
+      "primary_stack": [
+        "3D Assets",
+        "Next.js",
+        "Node.js/JS"
+      ],
+      "entry_points": [
+        "src/main.js"
+      ],
+      "exposes": [
+        "Web UI"
+      ],
+      "consumes": [
+        "ci-actions@v2"
+      ],
+      "analyzed": true,
+      "last_analyzed_at": "2026-12-13T06:15:02Z"
     },
     {
       "name": "metarang-media",
@@ -413,22 +423,28 @@
       "primary_stack": [],
       "entry_points": [],
       "exposes": [],
-      "consumes": [],
-      "analyzed": false,
-      "last_analyzed_at": null
+      "consumes": [
+        "ci-actions@v2"
+      ],
+      "analyzed": true,
+      "last_analyzed_at": "2026-12-13T06:15:02Z"
     },
     {
       "name": "repo-topology",
       "url": "https://github.com/WORLD-OF-METARANG/repo-topology",
       "default_branch": "main",
       "description": "Cross-repository architecture graph, dependency edges, and incremental discovery state for WORLD-OF-METARANG",
-      "role": "unclassified",
-      "primary_stack": [],
+      "role": "topology-registry",
+      "primary_stack": [
+        "Python"
+      ],
       "entry_points": [],
       "exposes": [],
-      "consumes": [],
-      "analyzed": false,
-      "last_analyzed_at": null
+      "consumes": [
+        "ci-actions@v2"
+      ],
+      "analyzed": true,
+      "last_analyzed_at": "2026-12-13T06:15:02Z"
     },
     {
       "name": "security-http3-api",
@@ -438,10 +454,14 @@
       "role": "unclassified",
       "primary_stack": [],
       "entry_points": [],
-      "exposes": [],
-      "consumes": [],
-      "analyzed": false,
-      "last_analyzed_at": null
+      "exposes": [
+        "API/RPC interface"
+      ],
+      "consumes": [
+        "ci-actions@v2"
+      ],
+      "analyzed": true,
+      "last_analyzed_at": "2026-12-13T06:15:02Z"
     },
     {
       "name": "shop-3d-api",
@@ -449,12 +469,20 @@
       "default_branch": "main",
       "description": "3D digital asset marketplace and interactive shop object manager for Metaverse Rang, supporting real-time rendering, 3D model streaming, and virtual commerce.",
       "role": "unclassified",
-      "primary_stack": [],
+      "primary_stack": [
+        "Next.js",
+        "Node.js/JS",
+        "PHP"
+      ],
       "entry_points": [],
-      "exposes": [],
-      "consumes": [],
-      "analyzed": false,
-      "last_analyzed_at": null
+      "exposes": [
+        "API/RPC interface"
+      ],
+      "consumes": [
+        "ci-actions@v2"
+      ],
+      "analyzed": true,
+      "last_analyzed_at": "2026-12-13T06:15:02Z"
     },
     {
       "name": "shop-3d-web",

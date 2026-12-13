@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "organization": "WORLD-OF-METARANG",
-  "last_updated": "2026-12-13T06:13:28Z",
+  "last_updated": "2026-12-13T06:15:02Z",
   "analyzed_repos": [
     ".github",
     "admin-panel",
@@ -22,14 +22,14 @@
     "geo-maps",
     "github-bale-router",
     "i18n-engine",
-    "map-api"
-  ],
-  "pending_repos": [
+    "map-api",
     "map-web",
     "metarang-media",
     "repo-topology",
     "security-http3-api",
-    "shop-3d-api",
+    "shop-3d-api"
+  ],
+  "pending_repos": [
     "shop-3d-web",
     "sso-core",
     "sso-web",

@@ -1,0 +1,38 @@
+{
+  "repo": "map-web",
+  "default_branch": "main",
+  "description": "Standalone MapLibre and Three.js frontend for Meli MAP. The map style, vector TileJSON, and FBX models are kept in this repository; map tiles and fonts are requested from the separately deployed backend API.",
+  "local_exists": false,
+  "scanned_at": "2026-12-13T06:14:29Z",
+  "file_count_sample": 20,
+  "sample_paths": [
+    ".dockerignore",
+    ".env",
+    ".github/workflows/metarang-core.yml",
+    ".gitignore",
+    "Dockerfile",
+    "LICENSE",
+    "README.md",
+    "docker-compose.yml",
+    "index.html",
+    "nginx.conf",
+    "package-lock.json",
+    "package.json",
+    "public/map.png",
+    "public/office.fbx",
+    "public/shahid.fbx",
+    "public/styleMap.json",
+    "public/tile.json",
+    "src/main.js",
+    "src/style.css",
+    "vite.config.mjs"
+  ],
+  "key_files": {
+    "README.md": "# Meli MAP Frontend\n\nStandalone MapLibre and Three.js frontend for Meli MAP. The map style, vector TileJSON, and FBX models are kept in this repository; map tiles and fonts are requested from the separately deployed backend API.\n\n## Run locally\n\nRequirements: Node.js 22+ and npm.\n\n```powershell\nnpm ci\nCopy-Item .env.example .env\nnpm run dev\n```\n\nSet `VITE_API_BASE_URL` in `.env` to the reachable backend URL. The default is `http://localhost:3001`. Open the URL printed by Vite (usually `http://localhost:5173`).\n\n## Build and run with Docker\n\nStart the frontend with Docker Compose:\n\n```powershell\ndocker compose up --build\n```\n\nOpen [http://localhost:8080](http://localhost:8080). Compose uses `http://localhost:3001` as the default backend URL and publishes the frontend on port `8080`. Override either value in a `.env` file next to `docker-compose.yml`:\n\n```dotenv\nVITE_API_BASE_URL=http://localhost:3001\nFRONTEND_PORT=8080\n```\n\nThe API URL is embedded in the frontend at build time, so rebuild after changing it. Stop the frontend with `docker compose down`.\n\nThe frontend is a static Nginx image. Supply the backend URL when building because Vite embeds it in the frontend bundle:\n\n```powershell\ndocker build --build-arg VITE_API_BASE_URL=http://localhost:3001 -t meli-map-frontend .\ndocker run --rm -p 8080:80 meli-map-frontend\n```\n\nOpen [http://localhost:8080](http://localhost:8080). For deployment, replace the build argument with the public backend API URL and configure the backend's `CORS_ORIGIN` to include the frontend origin.\n\n## Map files\n\n- `src/main.js`: MapLibre configuration, API URL, and FBX placement.\n- `src/style.css`: Map container styling.\n- `public/styleMap.json`: Map layers, labels, and visual styling.\n- `public/tile.json`: Vector tile URL template and metadata.\n- `public/*.fbx`: Models placed at map coordinates; click a map marker to zoom to a model.\n\nModels load when the map is zoomed in to level 16 or higher.\n\n## Production build\n\n```powershell\nnpm run build\n```\n\nThe generated `dist/` directory is ignored by Git and is created automatically in the Docker build.\n",
+    "package.json": "{\n  \"name\": \"meli-map-frontend\",\n  \"version\": \"1.0.0\",\n  \"description\": \"Editable MapLibre frontend for Meli MAP\",\n  \"scripts\": {\n    \"dev\": \"vite --host 0.0.0.0\",\n    \"build\": \"vite build\",\n    \"preview\": \"vite preview --host 0.0.0.0\"\n  },\n  \"type\": \"commonjs\",\n  \"dependencies\": {\n    \"maplibre-gl\": \"^6.16.0\",\n    \"three\": \"^0.186.1\"\n  },\n  \"devDependencies\": {\n    \"vite\": \"^8.3.5\"\n  }\n}\n",
+    "docker-compose.yml": "services:\n  frontend:\n    build:\n      context: .\n      dockerfile: Dockerfile\n      args:\n        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:3001}\n    ports:\n      - \"${FRONTEND_PORT:-8080}:80\"\n    restart: unless-stopped"
+  },
+  "workflows": {
+    ".github/workflows/metarang-core.yml": "# ==============================================================================\n# WORLD-OF-METARANG — Unified Zero-Touch Repository Caller (v2.3.0)\n# Auto-provisioned by WORLD-OF-METARANG Governance App\n# ==============================================================================\nname: MetaRang Unified Governance & CI\n\non:\n  pull_request:\n    branches: [main, staging]\n    types: [opened, edited, synchronize, reopened, labeled]\n  push:\n    branches: [main]\n\npermissions:\n  contents: write\n  pull-requests: write\n  issues: write\n  security-events: write\n\njobs:\n  governance:\n    if: github.event_name == 'pull_request'\n    uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-pr-governance.yml@v2\n\n  auto-ci:\n    if: github.event_name == 'pull_request'\n    uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-auto-ci.yml@v2\n\n  domain-pr-gates:\n    if: github.event_name == 'pull_request'\n    uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-domain-pr-gates.yml@v2\n\n  ai-spec-gate:\n    if: github.event_name == 'pull_request'\n    needs: [governance]\n    uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-ai-spec-gate.yml@v2\n    with:\n      is_hub_tracked: ${{ needs.governance.outputs.is_hub_tracked }}\n      linked_issue_number: ${{ needs.governance.outputs.linked_issue_number }}\n      linked_issue_repo: ${{ needs.governance.outputs.linked_issue_repo }}\n      task_uid: ${{ needs.governance.outputs.task_uid }}\n      citizen_id: ${{ needs.governance.outputs.citizen_id }}\n    secrets:\n      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}\n\n  semantic-release:\n    if: github.event_name == 'push' && github.ref == 'refs/heads/main'\n    uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-semantic-release.yml@v2\n\n  security-gate:\n    if: github.event_name == 'pull_request'\n    uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-security-gate.yml@v2\n    secrets:\n      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}\n\n  issue-guard:"
+  }
+}
