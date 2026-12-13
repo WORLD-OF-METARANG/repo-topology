@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Repository Topology Edges",
+  "type": "object",
+  "required": ["version", "updated_at", "edges"],
+  "properties": {
+    "version": { "type": "string" },
+    "updated_at": { "type": "string" },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "source", "target", "relation_type", "evidence", "updated_at"],
+        "properties": {
+          "id": { "type": "string" },
+          "source": { "type": "string" },
+          "target": { "type": "string" },
+          "relation_type": { "type": "string" },
+          "protocol_or_medium": { "type": "string" },
+          "contracts": { "type": "array", "items": { "type": "string" } },
+          "direction": { "type": "string", "enum": ["outbound", "inbound", "bidirectional"] },
+          "evidence": { "type": "array", "items": { "type": "string" } },
+          "confidence": { "type": "string", "enum": ["high", "medium", "low"] },
+          "notes": { "type": "string" },
+          "updated_at": { "type": "string" }
+        }
+      }
+    }
+  }
+}
