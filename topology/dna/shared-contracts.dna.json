@@ -1,0 +1,62 @@
+{
+  "dna_schema_version": "1.0.0",
+  "generated_at": "2026-12-14T13:58:02Z",
+  "identity": {
+    "repo": "shared-contracts",
+    "organization": "WORLD-OF-METARANG",
+    "visibility": "public",
+    "license": "AGPL-3.0",
+    "layer": "core",
+    "architecture_group": "Core Cortex",
+    "science_branch": "contract-bridge-specs",
+    "criticality_tier": "tier-0-constitutional",
+    "owning_teams": [
+      "contract-bridge-specs"
+    ],
+    "has_agents_md": true
+  },
+  "hyperscale_profile": {
+    "target_user_scale": "100M+_concurrent_ecosystem",
+    "deployment_plane": "declarative-schema-or-ci",
+    "stateless_execution": true,
+    "sla_p99_target_ms": 0,
+    "edge_caching_required": false
+  },
+  "contracts": {
+    "exposed_counts": {
+      "proto": 23,
+      "openapi": 4,
+      "abi_json": 11
+    },
+    "exposed_proto_services": [],
+    "consumed_domains": [],
+    "consumed_abis": [],
+    "web3_client_stack": []
+  },
+  "pre_merge_refactor_guards": {
+    "atomic_lock_peers": [
+      "core-microservices",
+      "world-3d-server",
+      "shared-sdk",
+      "blockchain-abi"
+    ],
+    "breaking_change_globs": [
+      "**/*.proto",
+      "**/*openapi*.*",
+      "**/*.abi.json",
+      "**/migrations/*.sql",
+      "wrangler.toml"
+    ],
+    "mandatory_verification_commands": [
+      "python3 scripts/validate_contracts.py"
+    ],
+    "require_code_graph_blast_radius": true,
+    "require_task_hub_linked_issue": true
+  },
+  "self_evolution_governance": {
+    "task_hub_tracked": true,
+    "ci_caller_workflow": ".github/workflows/metarang-core.yml",
+    "dao_public_decision_scope": "architectural-or-tokenomic-breaking-change",
+    "mcp_exposure": "/mcp/dev"
+  }
+}
