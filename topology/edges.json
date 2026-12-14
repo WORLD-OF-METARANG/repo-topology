@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-13T06:17:38Z",
+  "updated_at": "2026-12-14T13:58:02Z",
   "edges": [
     {
       "id": "edge_04a9db92f277",
@@ -733,6 +733,885 @@
       "confidence": "high",
       "notes": "Referenced in repository GitHub Actions workflow",
       "updated_at": "2026-12-13T06:17:38Z"
+    },
+    {
+      "id": "edge_d3716e0781cc",
+      "source": "admin-panel",
+      "target": "core-microservices",
+      "relation_type": "runtime_api_or_contract",
+      "protocol_or_medium": "HTTPS / gRPC / Smart Contract ABI",
+      "contracts": [
+        "api.metarang.com",
+        "world.metarang.com"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "api.metarang.com",
+        "world.metarang.com"
+      ],
+      "confidence": "high",
+      "notes": "Evidence-backed runtime/domain dependency discovered during EP-02-DNA 39-repo scan",
+      "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_67daafcbc63c",
+      "source": "ai-mcp-server",
+      "target": "core-microservices",
+      "relation_type": "runtime_api_or_contract",
+      "protocol_or_medium": "HTTPS / gRPC / Smart Contract ABI",
+      "contracts": [
+        "accounts.irpsc.com",
+        "api.metarang.com",
+        "faqhub.ir",
+        "map.metarang.com",
+        "mcp.metarang.com",
+        "model3d.ir"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "accounts.irpsc.com",
+        "api.metarang.com",
+        "faqhub.ir",
+        "map.metarang.com",
+        "mcp.metarang.com",
+        "model3d.ir"
+      ],
+      "confidence": "high",
+      "notes": "Evidence-backed runtime/domain dependency discovered during EP-02-DNA 39-repo scan",
+      "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_25f86a6fa286",
+      "source": "ai-mcp-server",
+      "target": "faqhub-api",
+      "relation_type": "runtime_api_or_contract",
+      "protocol_or_medium": "HTTPS / gRPC / Smart Contract ABI",
+      "contracts": [
+        "accounts.irpsc.com",
+        "api.metarang.com",
+        "faqhub.ir",
+        "map.metarang.com",
+        "mcp.metarang.com",
+        "model3d.ir"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "accounts.irpsc.com",
+        "api.metarang.com",
+        "faqhub.ir",
+        "map.metarang.com",
+        "mcp.metarang.com",
+        "model3d.ir"
+      ],
+      "confidence": "high",
+      "notes": "Evidence-backed runtime/domain dependency discovered during EP-02-DNA 39-repo scan",
+      "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_6098abfbf016",
+      "source": "ai-mcp-server",
+      "target": "map-api",
+      "relation_type": "runtime_api_or_contract",
+      "protocol_or_medium": "HTTPS / gRPC / Smart Contract ABI",
+      "contracts": [
+        "accounts.irpsc.com",
+        "api.metarang.com",
+        "faqhub.ir",
+        "map.metarang.com",
+        "mcp.metarang.com",
+        "model3d.ir"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "accounts.irpsc.com",
+        "api.metarang.com",
+        "faqhub.ir",
+        "map.metarang.com",
+        "mcp.metarang.com",
+        "model3d.ir"
+      ],
+      "confidence": "high",
+      "notes": "Evidence-backed runtime/domain dependency discovered during EP-02-DNA 39-repo scan",
+      "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_58bdf5d0c179",
+      "source": "ai-mcp-server",
+      "target": "shop-3d-api",
+      "relation_type": "runtime_api_or_contract",
+      "protocol_or_medium": "HTTPS / gRPC / Smart Contract ABI",
+      "contracts": [
+        "accounts.irpsc.com",
+        "api.metarang.com",
+        "faqhub.ir",
+        "map.metarang.com",
+        "mcp.metarang.com",
+        "model3d.ir"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "accounts.irpsc.com",
+        "api.metarang.com",
+        "faqhub.ir",
+        "map.metarang.com",
+        "mcp.metarang.com",
+        "model3d.ir"
+      ],
+      "confidence": "high",
+      "notes": "Evidence-backed runtime/domain dependency discovered during EP-02-DNA 39-repo scan",
+      "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_1c0026ae516c",
+      "source": "ai-mcp-server",
+      "target": "sso-core",
+      "relation_type": "runtime_api_or_contract",
+      "protocol_or_medium": "HTTPS / gRPC / Smart Contract ABI",
+      "contracts": [
+        "accounts.irpsc.com",
+        "api.metarang.com",
+        "faqhub.ir",
+        "map.metarang.com",
+        "mcp.metarang.com",
+        "model3d.ir"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "accounts.irpsc.com",
+        "api.metarang.com",
+        "faqhub.ir",
+        "map.metarang.com",
+        "mcp.metarang.com",
+        "model3d.ir"
+      ],
+      "confidence": "high",
+      "notes": "Evidence-backed runtime/domain dependency discovered during EP-02-DNA 39-repo scan",
+      "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_4746c8395a66",
+      "source": "app-reactjs",
+      "target": "core-microservices",
+      "relation_type": "runtime_api_or_contract",
+      "protocol_or_medium": "HTTPS / gRPC / Smart Contract ABI",
+      "contracts": [
+        "api.metarang.com",
+        "map.metarang.com",
+        "world.metarang.com"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "api.metarang.com",
+        "map.metarang.com",
+        "world.metarang.com"
+      ],
+      "confidence": "high",
+      "notes": "Evidence-backed runtime/domain dependency discovered during EP-02-DNA 39-repo scan",
+      "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_484b85b18e07",
+      "source": "app-reactjs",
+      "target": "map-api",
+      "relation_type": "runtime_api_or_contract",
+      "protocol_or_medium": "HTTPS / gRPC / Smart Contract ABI",
+      "contracts": [
+        "api.metarang.com",
+        "map.metarang.com",
+        "world.metarang.com"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "api.metarang.com",
+        "map.metarang.com",
+        "world.metarang.com"
+      ],
+      "confidence": "high",
+      "notes": "Evidence-backed runtime/domain dependency discovered during EP-02-DNA 39-repo scan",
+      "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_02c6bde9ebc0",
+      "source": "contracts-citizen-levels",
+      "target": "blockchain-abi",
+      "relation_type": "runtime_api_or_contract",
+      "protocol_or_medium": "HTTPS / gRPC / Smart Contract ABI",
+      "contracts": [
+        "BatchUserStorage",
+        "LevelAssets1155",
+        "LevelKeyNFT",
+        "LevelRewardNFT",
+        "UserStorage",
+        "WhitelistWithLevelsAdvanced",
+        "api.metarang.com"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "api.metarang.com",
+        "BatchUserStorage",
+        "LevelAssets1155",
+        "LevelKeyNFT",
+        "LevelRewardNFT",
+        "UserStorage",
+        "WhitelistWithLevelsAdvanced"
+      ],
+      "confidence": "high",
+      "notes": "Evidence-backed runtime/domain dependency discovered during EP-02-DNA 39-repo scan",
+      "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_ded51828cee4",
+      "source": "contracts-citizen-levels",
+      "target": "core-microservices",
+      "relation_type": "runtime_api_or_contract",
+      "protocol_or_medium": "HTTPS / gRPC / Smart Contract ABI",
+      "contracts": [
+        "BatchUserStorage",
+        "LevelAssets1155",
+        "LevelKeyNFT",
+        "LevelRewardNFT",
+        "UserStorage",
+        "WhitelistWithLevelsAdvanced",
+        "api.metarang.com"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "api.metarang.com",
+        "BatchUserStorage",
+        "LevelAssets1155",
+        "LevelKeyNFT",
+        "LevelRewardNFT",
+        "UserStorage",
+        "WhitelistWithLevelsAdvanced"
+      ],
+      "confidence": "high",
+      "notes": "Evidence-backed runtime/domain dependency discovered during EP-02-DNA 39-repo scan",
+      "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_aaea08c1e4f9",
+      "source": "contracts-citizen-levels",
+      "target": "token-psc",
+      "relation_type": "runtime_api_or_contract",
+      "protocol_or_medium": "HTTPS / gRPC / Smart Contract ABI",
+      "contracts": [
+        "BatchUserStorage",
+        "LevelAssets1155",
+        "LevelKeyNFT",
+        "LevelRewardNFT",
+        "UserStorage",
+        "WhitelistWithLevelsAdvanced",
+        "api.metarang.com"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "api.metarang.com",
+        "BatchUserStorage",
+        "LevelAssets1155",
+        "LevelKeyNFT",
+        "LevelRewardNFT",
+        "UserStorage",
+        "WhitelistWithLevelsAdvanced"
+      ],
+      "confidence": "high",
+      "notes": "Evidence-backed runtime/domain dependency discovered during EP-02-DNA 39-repo scan",
+      "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_41a79fece3d6",
+      "source": "core-microservices",
+      "target": "app-reactjs",
+      "relation_type": "runtime_api_or_contract",
+      "protocol_or_medium": "HTTPS / gRPC / Smart Contract ABI",
+      "contracts": [
+        "api.metarang.com",
+        "world.metarang.com"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "api.metarang.com",
+        "world.metarang.com"
+      ],
+      "confidence": "high",
+      "notes": "Evidence-backed runtime/domain dependency discovered during EP-02-DNA 39-repo scan",
+      "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_3e8433953582",
+      "source": "core-microservices",
+      "target": "web-nextjs",
+      "relation_type": "runtime_api_or_contract",
+      "protocol_or_medium": "HTTPS / gRPC / Smart Contract ABI",
+      "contracts": [
+        "api.metarang.com",
+        "world.metarang.com"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "api.metarang.com",
+        "world.metarang.com"
+      ],
+      "confidence": "high",
+      "notes": "Evidence-backed runtime/domain dependency discovered during EP-02-DNA 39-repo scan",
+      "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_a4a9ef9d0129",
+      "source": "core-microservices",
+      "target": "world-3d-server",
+      "relation_type": "runtime_api_or_contract",
+      "protocol_or_medium": "HTTPS / gRPC / Smart Contract ABI",
+      "contracts": [
+        "api.metarang.com",
+        "world.metarang.com"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "api.metarang.com",
+        "world.metarang.com"
+      ],
+      "confidence": "high",
+      "notes": "Evidence-backed runtime/domain dependency discovered during EP-02-DNA 39-repo scan",
+      "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_e233d511bff6",
+      "source": "faqhub-api",
+      "target": "core-microservices",
+      "relation_type": "runtime_api_or_contract",
+      "protocol_or_medium": "HTTPS / gRPC / Smart Contract ABI",
+      "contracts": [
+        "api.metarang.com",
+        "faqhub.ir"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "api.metarang.com",
+        "faqhub.ir"
+      ],
+      "confidence": "high",
+      "notes": "Evidence-backed runtime/domain dependency discovered during EP-02-DNA 39-repo scan",
+      "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_8dc6f7a0b649",
+      "source": "faqhub-web",
+      "target": "faqhub-api",
+      "relation_type": "runtime_api_or_contract",
+      "protocol_or_medium": "HTTPS / gRPC / Smart Contract ABI",
+      "contracts": [
+        "accounts.irpsc.com",
+        "faqhub.ir"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "accounts.irpsc.com",
+        "faqhub.ir"
+      ],
+      "confidence": "high",
+      "notes": "Evidence-backed runtime/domain dependency discovered during EP-02-DNA 39-repo scan",
+      "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_4d6c891b0844",
+      "source": "faqhub-web",
+      "target": "sso-core",
+      "relation_type": "runtime_api_or_contract",
+      "protocol_or_medium": "HTTPS / gRPC / Smart Contract ABI",
+      "contracts": [
+        "accounts.irpsc.com",
+        "faqhub.ir"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "accounts.irpsc.com",
+        "faqhub.ir"
+      ],
+      "confidence": "high",
+      "notes": "Evidence-backed runtime/domain dependency discovered during EP-02-DNA 39-repo scan",
+      "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_ffee0f4b88b8",
+      "source": "map-web",
+      "target": "map-api",
+      "relation_type": "runtime_api_or_contract",
+      "protocol_or_medium": "HTTPS / gRPC / Smart Contract ABI",
+      "contracts": [
+        "map.metarang.com"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "map.metarang.com"
+      ],
+      "confidence": "high",
+      "notes": "Evidence-backed runtime/domain dependency discovered during EP-02-DNA 39-repo scan",
+      "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_37e68eb5fde0",
+      "source": "shop-3d-web",
+      "target": "sso-core",
+      "relation_type": "runtime_api_or_contract",
+      "protocol_or_medium": "HTTPS / gRPC / Smart Contract ABI",
+      "contracts": [
+        "accounts.irpsc.com"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "accounts.irpsc.com"
+      ],
+      "confidence": "high",
+      "notes": "Evidence-backed runtime/domain dependency discovered during EP-02-DNA 39-repo scan",
+      "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_8c2d15dc233d",
+      "source": "sso-core",
+      "target": "core-microservices",
+      "relation_type": "runtime_api_or_contract",
+      "protocol_or_medium": "HTTPS / gRPC / Smart Contract ABI",
+      "contracts": [
+        "accounts.irpsc.com",
+        "api.metarang.com"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "accounts.irpsc.com",
+        "api.metarang.com"
+      ],
+      "confidence": "high",
+      "notes": "Evidence-backed runtime/domain dependency discovered during EP-02-DNA 39-repo scan",
+      "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_157ea3adaea1",
+      "source": "sso-web",
+      "target": "faqhub-api",
+      "relation_type": "runtime_api_or_contract",
+      "protocol_or_medium": "HTTPS / gRPC / Smart Contract ABI",
+      "contracts": [
+        "faqhub.ir"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "faqhub.ir"
+      ],
+      "confidence": "high",
+      "notes": "Evidence-backed runtime/domain dependency discovered during EP-02-DNA 39-repo scan",
+      "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_1dccd8285c58",
+      "source": "web-nextjs",
+      "target": "core-microservices",
+      "relation_type": "runtime_api_or_contract",
+      "protocol_or_medium": "HTTPS / gRPC / Smart Contract ABI",
+      "contracts": [
+        "accounts.irpsc.com",
+        "api.metarang.com",
+        "faqhub.ir",
+        "map.metarang.com",
+        "world.metarang.com"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "accounts.irpsc.com",
+        "api.metarang.com",
+        "faqhub.ir",
+        "map.metarang.com",
+        "world.metarang.com"
+      ],
+      "confidence": "high",
+      "notes": "Evidence-backed runtime/domain dependency discovered during EP-02-DNA 39-repo scan",
+      "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_be02d6f3b9da",
+      "source": "web-nextjs",
+      "target": "faqhub-api",
+      "relation_type": "runtime_api_or_contract",
+      "protocol_or_medium": "HTTPS / gRPC / Smart Contract ABI",
+      "contracts": [
+        "accounts.irpsc.com",
+        "api.metarang.com",
+        "faqhub.ir",
+        "map.metarang.com",
+        "world.metarang.com"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "accounts.irpsc.com",
+        "api.metarang.com",
+        "faqhub.ir",
+        "map.metarang.com",
+        "world.metarang.com"
+      ],
+      "confidence": "high",
+      "notes": "Evidence-backed runtime/domain dependency discovered during EP-02-DNA 39-repo scan",
+      "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_11fa2357174d",
+      "source": "web-nextjs",
+      "target": "map-api",
+      "relation_type": "runtime_api_or_contract",
+      "protocol_or_medium": "HTTPS / gRPC / Smart Contract ABI",
+      "contracts": [
+        "accounts.irpsc.com",
+        "api.metarang.com",
+        "faqhub.ir",
+        "map.metarang.com",
+        "world.metarang.com"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "accounts.irpsc.com",
+        "api.metarang.com",
+        "faqhub.ir",
+        "map.metarang.com",
+        "world.metarang.com"
+      ],
+      "confidence": "high",
+      "notes": "Evidence-backed runtime/domain dependency discovered during EP-02-DNA 39-repo scan",
+      "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_33feedbefb2f",
+      "source": "web-nextjs",
+      "target": "sso-core",
+      "relation_type": "runtime_api_or_contract",
+      "protocol_or_medium": "HTTPS / gRPC / Smart Contract ABI",
+      "contracts": [
+        "accounts.irpsc.com",
+        "api.metarang.com",
+        "faqhub.ir",
+        "map.metarang.com",
+        "world.metarang.com"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "accounts.irpsc.com",
+        "api.metarang.com",
+        "faqhub.ir",
+        "map.metarang.com",
+        "world.metarang.com"
+      ],
+      "confidence": "high",
+      "notes": "Evidence-backed runtime/domain dependency discovered during EP-02-DNA 39-repo scan",
+      "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_e3a295941192",
+      "source": "world-3d-client",
+      "target": "sso-core",
+      "relation_type": "runtime_api_or_contract",
+      "protocol_or_medium": "HTTPS / gRPC / Smart Contract ABI",
+      "contracts": [
+        "accounts.irpsc.com"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "accounts.irpsc.com"
+      ],
+      "confidence": "high",
+      "notes": "Evidence-backed runtime/domain dependency discovered during EP-02-DNA 39-repo scan",
+      "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_f504cf46be35",
+      "source": "world-3d-server",
+      "target": "app-reactjs",
+      "relation_type": "runtime_api_or_contract",
+      "protocol_or_medium": "HTTPS / gRPC / Smart Contract ABI",
+      "contracts": [
+        "accounts.irpsc.com"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "accounts.irpsc.com"
+      ],
+      "confidence": "high",
+      "notes": "Evidence-backed runtime/domain dependency discovered during EP-02-DNA 39-repo scan",
+      "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_11d74820ef3d",
+      "source": "world-3d-server",
+      "target": "core-microservices",
+      "relation_type": "runtime_api_or_contract",
+      "protocol_or_medium": "HTTPS / gRPC / Smart Contract ABI",
+      "contracts": [
+        "accounts.irpsc.com"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "accounts.irpsc.com"
+      ],
+      "confidence": "high",
+      "notes": "Evidence-backed runtime/domain dependency discovered during EP-02-DNA 39-repo scan",
+      "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_c54f6f7570e6",
+      "source": "world-3d-server",
+      "target": "sso-core",
+      "relation_type": "runtime_api_or_contract",
+      "protocol_or_medium": "HTTPS / gRPC / Smart Contract ABI",
+      "contracts": [
+        "accounts.irpsc.com"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "accounts.irpsc.com"
+      ],
+      "confidence": "high",
+      "notes": "Evidence-backed runtime/domain dependency discovered during EP-02-DNA 39-repo scan",
+      "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_16c84d5a9047",
+      "source": "world-3d-server",
+      "target": "web-nextjs",
+      "relation_type": "runtime_api_or_contract",
+      "protocol_or_medium": "HTTPS / gRPC / Smart Contract ABI",
+      "contracts": [
+        "accounts.irpsc.com"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "accounts.irpsc.com"
+      ],
+      "confidence": "high",
+      "notes": "Evidence-backed runtime/domain dependency discovered during EP-02-DNA 39-repo scan",
+      "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_990b7cb81152",
+      "source": "core-microservices",
+      "target": "shared-contracts",
+      "relation_type": "consumes_contract",
+      "protocol_or_medium": "gRPC/Protobuf & OpenAPI 3.1",
+      "contracts": [
+        "proto/canonical/v1/auth_bridge.proto",
+        "openapi/core-microservices/openapi.yaml"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "shared/proto/auth.proto"
+      ],
+      "confidence": "high",
+      "notes": "EP-02 architectural contract/federation edge",
+      "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_ab1a3d662008",
+      "source": "world-3d-server",
+      "target": "shared-contracts",
+      "relation_type": "consumes_contract",
+      "protocol_or_medium": "gRPC/Protobuf",
+      "contracts": [
+        "proto/canonical/v1/auth_bridge.proto",
+        "proto/canonical/v1/common.proto"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "server/protos/auth/auth.proto"
+      ],
+      "confidence": "high",
+      "notes": "EP-02 architectural contract/federation edge",
+      "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_0e621914bff0",
+      "source": "blockchain-abi",
+      "target": "shared-contracts",
+      "relation_type": "exports_abi",
+      "protocol_or_medium": "Arbitrum Normalized JSON ABI",
+      "contracts": [
+        "abis/index.json"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "PSC_ABI.json.txt",
+        "BatchUserStorage.abi"
+      ],
+      "confidence": "high",
+      "notes": "EP-02 architectural contract/federation edge",
+      "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_a7cf128fd8ad",
+      "source": "shared-sdk",
+      "target": "shared-contracts",
+      "relation_type": "consumes_contract",
+      "protocol_or_medium": "Typed ABI & OpenAPI Bindings",
+      "contracts": [
+        "abis/PSCToken.abi.json",
+        "proto/canonical/v1/auth_bridge.proto"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "package.json"
+      ],
+      "confidence": "high",
+      "notes": "EP-02 architectural contract/federation edge",
+      "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_e5c508f9c434",
+      "source": "shared-sdk",
+      "target": "sso-core",
+      "relation_type": "authenticates_via",
+      "protocol_or_medium": "OAuth 2.1 Time-Tunnel (accounts.irpsc.com)",
+      "contracts": [
+        "openapi/sso-core/openapi_operations.json"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "src/sso/index.ts"
+      ],
+      "confidence": "high",
+      "notes": "EP-02 architectural contract/federation edge",
+      "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_9fa09072345e",
+      "source": "app-reactjs",
+      "target": "shared-sdk",
+      "relation_type": "consumes_sdk",
+      "protocol_or_medium": "Browser Web3 (viem + wagmi) & SSO SDK",
+      "contracts": [
+        "@world-of-metarang/shared-sdk"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "package.json"
+      ],
+      "confidence": "high",
+      "notes": "EP-02 architectural contract/federation edge",
+      "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_43a35cbf5c5d",
+      "source": "web-nextjs",
+      "target": "shared-sdk",
+      "relation_type": "consumes_sdk",
+      "protocol_or_medium": "Browser Web3 (viem + wagmi) & SSO SDK",
+      "contracts": [
+        "@world-of-metarang/shared-sdk"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "package.json"
+      ],
+      "confidence": "high",
+      "notes": "EP-02 architectural contract/federation edge",
+      "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_f898cff7e811",
+      "source": "ai-mcp-server",
+      "target": "code-graph",
+      "relation_type": "calls_service_binding",
+      "protocol_or_medium": "Cloudflare Worker RPC (CodeGraphRPC /mcp/dev)",
+      "contracts": [
+        "CodeGraphRPC"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "wrangler.toml"
+      ],
+      "confidence": "high",
+      "notes": "EP-02 architectural contract/federation edge",
+      "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_750d82e6913f",
+      "source": "ai-mcp-server",
+      "target": "task-hub",
+      "relation_type": "reads_governance_ledger",
+      "protocol_or_medium": "HTTPS JSON / GitHub API (/mcp/dev)",
+      "contracts": [
+        "ledger/tasks-index.json",
+        "schema/repo-registry.json"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "src/tools/index.ts"
+      ],
+      "confidence": "high",
+      "notes": "EP-02 architectural contract/federation edge",
+      "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_b486da85bccf",
+      "source": "ai-mcp-server",
+      "target": "repo-topology",
+      "relation_type": "reads_topology_graph",
+      "protocol_or_medium": "HTTPS JSON (/mcp/dev)",
+      "contracts": [
+        "topology/edges.json",
+        "topology/dna/index.json"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "src/tools/index.ts"
+      ],
+      "confidence": "high",
+      "notes": "EP-02 architectural contract/federation edge",
+      "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_3c2e37bd2be8",
+      "source": "ai-mcp-server",
+      "target": "dao-governance",
+      "relation_type": "reads_public_decisions",
+      "protocol_or_medium": "HTTPS / Cloudflare Edge (/mcp/dev)",
+      "contracts": [
+        "ImpactEngineDO"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "wrangler.toml"
+      ],
+      "confidence": "high",
+      "notes": "EP-02 architectural contract/federation edge",
+      "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_8ebe075182e4",
+      "source": "executive-specs",
+      "target": "dao-governance",
+      "relation_type": "codifies_decisions",
+      "protocol_or_medium": "ADR/RFC Governance Charter",
+      "contracts": [
+        "adr/ADR-0001-dao-governance-rfc-lifecycle.md"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "docs/DELEGATION_CHARTER.md"
+      ],
+      "confidence": "high",
+      "notes": "EP-02 architectural contract/federation edge",
+      "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_d4fdcfc56e25",
+      "source": "code-graph",
+      "target": "task-hub",
+      "relation_type": "exports_architecture_graph",
+      "protocol_or_medium": "Architecture Graph v2.0.0",
+      "contracts": [
+        "schema/architecture-graph.json"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "indexer/internal/exporter/taskhub_graph.go"
+      ],
+      "confidence": "high",
+      "notes": "EP-02 architectural contract/federation edge",
+      "updated_at": "2026-12-14T13:58:02Z"
     }
   ]
 }
