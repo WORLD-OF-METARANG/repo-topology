@@ -1,0 +1,19 @@
+{
+  "repo": "executive-specs",
+  "default_branch": "main",
+  "description": "WORLD-OF-METARANG/executive-specs repository",
+  "local_exists": true,
+  "scanned_at": "2026-12-15T06:36:37Z",
+  "file_count_sample": 9,
+  "sample_paths": [
+    ".gitattributes",
+    "LICENSE",
+    "README.md",
+    ".github/workflows/metarang-core.yml",
+    "adr/ADR-0001-dao-governance-rfc-lifecycle.md",
+    "adr/TEMPLATE-ADR.md",
+    "playbooks/MULTI_REPO_AI_REFACTOR_PLAYBOOK.md",
+    "playbooks/refactor-protocol.schema.json",
+    "specs/MCP_V2_EXECUTIVE_SPEC.md"
+  ]
+}
