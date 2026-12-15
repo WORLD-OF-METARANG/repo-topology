@@ -1,7 +1,7 @@
 {
   "version": "2.0.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-14T13:58:02Z",
+  "updated_at": "2026-12-15T06:36:37Z",
   "total_repositories": 39,
   "repositories": [
     {
@@ -37,7 +37,9 @@
       "last_pushed": "2026-12-03",
       "commits": 1733,
       "contributors": 10,
-      "migration_status": "pending_transfer"
+      "migration_status": "active",
+      "governance_mode": "single-point-of-entry",
+      "issue_guard": "bug-only-locked"
     },
     {
       "name": "app-reactjs",
@@ -68,7 +70,9 @@
       "last_pushed": "2026-12-04",
       "commits": 1368,
       "contributors": 8,
-      "migration_status": "pending_transfer"
+      "migration_status": "active",
+      "governance_mode": "single-point-of-entry",
+      "issue_guard": "bug-only-locked"
     },
     {
       "name": "sso-web",
@@ -98,7 +102,9 @@
       "last_pushed": "2026-11-30",
       "commits": 34,
       "contributors": 5,
-      "migration_status": "pending_transfer"
+      "migration_status": "active",
+      "governance_mode": "single-point-of-entry",
+      "issue_guard": "bug-only-locked"
     },
     {
       "name": "shop-3d-web",
@@ -130,7 +136,9 @@
       "last_pushed": "2026-11-23",
       "commits": 40,
       "contributors": 3,
-      "migration_status": "pending_transfer"
+      "migration_status": "active",
+      "governance_mode": "single-point-of-entry",
+      "issue_guard": "bug-only-locked"
     },
     {
       "name": "faqhub-web",
@@ -159,7 +167,9 @@
       "last_pushed": "2026-11-23",
       "commits": 111,
       "contributors": 4,
-      "migration_status": "pending_transfer"
+      "migration_status": "active",
+      "governance_mode": "single-point-of-entry",
+      "issue_guard": "bug-only-locked"
     },
     {
       "name": "map-web",
@@ -188,7 +198,9 @@
       "last_pushed": "2026-11-05",
       "commits": 14,
       "contributors": 5,
-      "migration_status": "pending_transfer"
+      "migration_status": "active",
+      "governance_mode": "single-point-of-entry",
+      "issue_guard": "bug-only-locked"
     },
     {
       "name": "core-microservices",
@@ -217,7 +229,9 @@
       "last_pushed": "2026-12-02",
       "commits": 501,
       "contributors": 4,
-      "migration_status": "pending_transfer"
+      "migration_status": "active",
+      "governance_mode": "single-point-of-entry",
+      "issue_guard": "bug-only-locked"
     },
     {
       "name": "sso-core",
@@ -245,7 +259,9 @@
       "last_pushed": "2026-12-02",
       "commits": 55,
       "contributors": 5,
-      "migration_status": "pending_transfer"
+      "migration_status": "active",
+      "governance_mode": "single-point-of-entry",
+      "issue_guard": "bug-only-locked"
     },
     {
       "name": "admin-panel",
@@ -278,7 +294,9 @@
       "last_pushed": "2026-12-02",
       "commits": 552,
       "contributors": 7,
-      "migration_status": "pending_transfer"
+      "migration_status": "active",
+      "governance_mode": "single-point-of-entry",
+      "issue_guard": "bug-only-locked"
     },
     {
       "name": "shop-3d-api",
@@ -309,7 +327,9 @@
       "last_pushed": "2026-11-02",
       "commits": 506,
       "contributors": 5,
-      "migration_status": "pending_transfer"
+      "migration_status": "active",
+      "governance_mode": "single-point-of-entry",
+      "issue_guard": "bug-only-locked"
     },
     {
       "name": "faqhub-api",
@@ -339,7 +359,9 @@
       "last_pushed": "2026-11-10",
       "commits": 247,
       "contributors": 4,
-      "migration_status": "pending_transfer"
+      "migration_status": "active",
+      "governance_mode": "single-point-of-entry",
+      "issue_guard": "bug-only-locked"
     },
     {
       "name": "i18n-engine",
@@ -363,7 +385,9 @@
       "last_pushed": "2026-11-10",
       "commits": 28,
       "contributors": 3,
-      "migration_status": "pending_transfer"
+      "migration_status": "active",
+      "governance_mode": "single-point-of-entry",
+      "issue_guard": "bug-only-locked"
     },
     {
       "name": "map-api",
@@ -390,7 +414,9 @@
       "last_pushed": "2026-11-17",
       "commits": 27,
       "contributors": 5,
-      "migration_status": "pending_transfer"
+      "migration_status": "active",
+      "governance_mode": "single-point-of-entry",
+      "issue_guard": "bug-only-locked"
     },
     {
       "name": "world-3d-client",
@@ -416,7 +442,9 @@
       "last_pushed": "2026-11-26",
       "commits": 86,
       "contributors": 5,
-      "migration_status": "pending_transfer"
+      "migration_status": "active",
+      "governance_mode": "single-point-of-entry",
+      "issue_guard": "bug-only-locked"
     },
     {
       "name": "world-3d-server",
@@ -443,7 +471,9 @@
       "last_pushed": "2026-11-24",
       "commits": 11,
       "contributors": 2,
-      "migration_status": "pending_transfer"
+      "migration_status": "active",
+      "governance_mode": "single-point-of-entry",
+      "issue_guard": "bug-only-locked"
     },
     {
       "name": "assets-3d-models",
@@ -471,7 +501,9 @@
       "last_pushed": "2026-11-21",
       "commits": 12,
       "contributors": 3,
-      "migration_status": "pending_transfer"
+      "migration_status": "active",
+      "governance_mode": "single-point-of-entry",
+      "issue_guard": "bug-only-locked"
     },
     {
       "name": "geo-maps",
@@ -495,7 +527,9 @@
       "last_pushed": "2026-12-04",
       "commits": 6,
       "contributors": 3,
-      "migration_status": "pending_transfer"
+      "migration_status": "active",
+      "governance_mode": "single-point-of-entry",
+      "issue_guard": "bug-only-locked"
     },
     {
       "name": "token-psc",
@@ -521,7 +555,9 @@
       "last_pushed": "2026-11-23",
       "commits": 58,
       "contributors": 5,
-      "migration_status": "pending_transfer"
+      "migration_status": "active",
+      "governance_mode": "single-point-of-entry",
+      "issue_guard": "bug-only-locked"
     },
     {
       "name": "token-psd",
@@ -547,7 +583,9 @@
       "last_pushed": "2026-11-17",
       "commits": 8,
       "contributors": 4,
-      "migration_status": "pending_transfer"
+      "migration_status": "active",
+      "governance_mode": "single-point-of-entry",
+      "issue_guard": "bug-only-locked"
     },
     {
       "name": "contracts-citizen-levels",
@@ -575,7 +613,9 @@
       "last_pushed": "2026-12-02",
       "commits": 34,
       "contributors": 4,
-      "migration_status": "pending_transfer"
+      "migration_status": "active",
+      "governance_mode": "single-point-of-entry",
+      "issue_guard": "bug-only-locked"
     },
     {
       "name": "contracts-sovereign-assets",
@@ -601,7 +641,9 @@
       "last_pushed": "2026-11-23",
       "commits": 38,
       "contributors": 5,
-      "migration_status": "pending_transfer"
+      "migration_status": "active",
+      "governance_mode": "single-point-of-entry",
+      "issue_guard": "bug-only-locked"
     },
     {
       "name": "defi-uniswap-liquidity",
@@ -628,7 +670,9 @@
       "last_pushed": "2026-12-02",
       "commits": 42,
       "contributors": 3,
-      "migration_status": "pending_transfer"
+      "migration_status": "active",
+      "governance_mode": "single-point-of-entry",
+      "issue_guard": "bug-only-locked"
     },
     {
       "name": "blockchain-abi",
@@ -652,7 +696,9 @@
       "last_pushed": "2026-11-18",
       "commits": 15,
       "contributors": 4,
-      "migration_status": "pending_transfer"
+      "migration_status": "active",
+      "governance_mode": "single-point-of-entry",
+      "issue_guard": "bug-only-locked"
     },
     {
       "name": "dao-governance",
@@ -680,7 +726,9 @@
       "last_pushed": "2026-10-22",
       "commits": 15,
       "contributors": 1,
-      "migration_status": "pending_transfer"
+      "migration_status": "active",
+      "governance_mode": "single-point-of-entry",
+      "issue_guard": "bug-only-locked"
     },
     {
       "name": "ai-mcp-server",
@@ -710,7 +758,9 @@
       "last_pushed": "2026-11-30",
       "commits": 1,
       "contributors": 1,
-      "migration_status": "pending_transfer"
+      "migration_status": "active",
+      "governance_mode": "single-point-of-entry",
+      "issue_guard": "bug-only-locked"
     },
     {
       "name": "ai-npc-engine",
@@ -745,7 +795,9 @@
       "last_pushed": "2026-11-23",
       "commits": 46,
       "contributors": 4,
-      "migration_status": "pending_transfer"
+      "migration_status": "active",
+      "governance_mode": "single-point-of-entry",
+      "issue_guard": "bug-only-locked"
     },
     {
       "name": "ui-ux",
@@ -769,7 +821,9 @@
       "last_pushed": "2026-12-02",
       "commits": 26,
       "contributors": 5,
-      "migration_status": "pending_transfer"
+      "migration_status": "active",
+      "governance_mode": "single-point-of-entry",
+      "issue_guard": "bug-only-locked"
     },
     {
       "name": "security-http3-api",
@@ -793,7 +847,9 @@
       "last_pushed": null,
       "commits": 0,
       "contributors": 0,
-      "migration_status": "pending_transfer"
+      "migration_status": "active",
+      "governance_mode": "single-point-of-entry",
+      "issue_guard": "bug-only-locked"
     },
     {
       "name": ".github",
@@ -804,7 +860,13 @@
       "target_license": "AGPL-3.0",
       "owning_teams": [
         "governance-org-profile"
-      ]
+      ],
+      "legacy_name": "",
+      "migration_status": "active",
+      "governance_mode": "org-governance-profile",
+      "issue_guard": "bug-only-locked",
+      "detected_stack": [],
+      "description": ""
     },
     {
       "name": "ci-actions",
@@ -815,7 +877,13 @@
       "target_license": "AGPL-3.0",
       "owning_teams": [
         "devsecops-automation"
-      ]
+      ],
+      "legacy_name": "",
+      "migration_status": "active",
+      "governance_mode": "single-point-of-entry",
+      "issue_guard": "bug-only-locked",
+      "detected_stack": [],
+      "description": ""
     },
     {
       "name": "task-hub",
@@ -826,7 +894,13 @@
       "target_license": "AGPL-3.0",
       "owning_teams": [
         "governance-task-ledger"
-      ]
+      ],
+      "legacy_name": "",
+      "migration_status": "active",
+      "governance_mode": "master-hub-entry",
+      "issue_guard": "open-structured-templates",
+      "detected_stack": [],
+      "description": ""
     },
     {
       "name": "repo-topology",
@@ -837,7 +911,13 @@
       "target_license": "AGPL-3.0",
       "owning_teams": [
         "architecture-topology"
-      ]
+      ],
+      "legacy_name": "",
+      "migration_status": "active",
+      "governance_mode": "single-point-of-entry",
+      "issue_guard": "bug-only-locked",
+      "detected_stack": [],
+      "description": ""
     },
     {
       "name": "core-algorithms",
@@ -848,7 +928,13 @@
       "target_license": "AGPL-3.0",
       "owning_teams": [
         "algorithmic-specifications"
-      ]
+      ],
+      "legacy_name": "",
+      "migration_status": "active",
+      "governance_mode": "single-point-of-entry",
+      "issue_guard": "bug-only-locked",
+      "detected_stack": [],
+      "description": ""
     },
     {
       "name": "github-bale-router",
@@ -859,7 +945,13 @@
       "target_license": "AGPL-3.0",
       "owning_teams": [
         "notification-routing"
-      ]
+      ],
+      "legacy_name": "",
+      "migration_status": "active",
+      "governance_mode": "single-point-of-entry",
+      "issue_guard": "bug-only-locked",
+      "detected_stack": [],
+      "description": ""
     },
     {
       "name": "metarang-media",
@@ -870,7 +962,13 @@
       "target_license": "AGPL-3.0",
       "owning_teams": [
         "automated-media-intelligence"
-      ]
+      ],
+      "legacy_name": "",
+      "migration_status": "active",
+      "governance_mode": "single-point-of-entry",
+      "issue_guard": "bug-only-locked",
+      "detected_stack": [],
+      "description": ""
     },
     {
       "name": "code-graph",
@@ -881,7 +979,13 @@
       "target_license": "AGPL-3.0",
       "owning_teams": [
         "ai-codebase-intelligence"
-      ]
+      ],
+      "legacy_name": "",
+      "migration_status": "active",
+      "governance_mode": "single-point-of-entry",
+      "issue_guard": "bug-only-locked",
+      "detected_stack": [],
+      "description": ""
     },
     {
       "name": "shared-contracts",
@@ -892,7 +996,13 @@
       "target_license": "AGPL-3.0",
       "owning_teams": [
         "contract-bridge-specs"
-      ]
+      ],
+      "legacy_name": "",
+      "migration_status": "active",
+      "governance_mode": "single-point-of-entry",
+      "issue_guard": "bug-only-locked",
+      "detected_stack": [],
+      "description": ""
     },
     {
       "name": "shared-sdk",
@@ -903,7 +1013,13 @@
       "target_license": "AGPL-3.0",
       "owning_teams": [
         "shared-client-runtime-sdk"
-      ]
+      ],
+      "legacy_name": "",
+      "migration_status": "active",
+      "governance_mode": "single-point-of-entry",
+      "issue_guard": "bug-only-locked",
+      "detected_stack": [],
+      "description": ""
     },
     {
       "name": "executive-specs",
@@ -914,7 +1030,14 @@
       "target_license": "AGPL-3.0",
       "owning_teams": [
         "executive-architecture-rfcs"
-      ]
+      ],
+      "legacy_name": "",
+      "migration_status": "active",
+      "governance_mode": "single-point-of-entry",
+      "issue_guard": "bug-only-locked",
+      "detected_stack": [],
+      "description": ""
     }
-  ]
+  ],
+  "schema_version": "2.2.0"
 }

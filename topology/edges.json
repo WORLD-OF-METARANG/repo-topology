@@ -1,7 +1,7 @@
 {
-  "version": "1.0.0",
+  "version": "2.2.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-14T13:58:02Z",
+  "updated_at": "2026-12-15T06:36:37Z",
   "edges": [
     {
       "id": "edge_04a9db92f277",
@@ -1612,6 +1612,333 @@
       "confidence": "high",
       "notes": "EP-02 architectural contract/federation edge",
       "updated_at": "2026-12-14T13:58:02Z"
+    },
+    {
+      "id": "edge_89104c85d988",
+      "source": ".github",
+      "target": "task-hub",
+      "relation_type": "governs_or_tracks",
+      "protocol_or_medium": "GitHub Issue Template Redirect",
+      "contracts": [
+        "single-point-of-entry"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        ".github/ISSUE_TEMPLATE/config.yml",
+        ".github/ISSUE_TEMPLATE/bug_report.yml"
+      ],
+      "confidence": "high",
+      "notes": "Routes all feature/task creation across the organization exclusively to WORLD-OF-METARANG/task-hub",
+      "updated_at": "2026-12-15T06:36:37Z"
+    },
+    {
+      "id": "edge_38e36e2cabeb",
+      "source": ".github",
+      "target": "ci-actions",
+      "relation_type": "uses_ci_workflow",
+      "protocol_or_medium": "GitHub Actions Caller Template",
+      "contracts": [
+        "ci-actions@v2"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "templates/metarang-core.yml"
+      ],
+      "confidence": "high",
+      "notes": "Provides organization-wide zero-touch reusable CI caller template",
+      "updated_at": "2026-12-15T06:36:37Z"
+    },
+    {
+      "id": "edge_405353d31d3e",
+      "source": "task-hub",
+      "target": "repo-topology",
+      "relation_type": "governs_or_tracks",
+      "protocol_or_medium": "JSON Schema & Registry Sync",
+      "contracts": [
+        "schema/repo-registry.json",
+        "topology/repos.json"
+      ],
+      "direction": "bidirectional",
+      "evidence": [
+        "schema/repo-registry.json",
+        "AGENTS.md"
+      ],
+      "confidence": "high",
+      "notes": "Synchronizes canonical 39-repository active registry and governance metadata",
+      "updated_at": "2026-12-15T06:36:37Z"
+    },
+    {
+      "id": "edge_aa559568271d",
+      "source": "task-hub",
+      "target": "code-graph",
+      "relation_type": "shares_schema",
+      "protocol_or_medium": "ArchitectureGraphV2 JSON Export",
+      "contracts": [
+        "schema/architecture-graph.json"
+      ],
+      "direction": "inbound",
+      "evidence": [
+        "schema/architecture-graph.json"
+      ],
+      "confidence": "high",
+      "notes": "Consumes exported 3D architecture topology graph from code-graph indexer and D1 gateway",
+      "updated_at": "2026-12-15T06:36:37Z"
+    },
+    {
+      "id": "edge_0560a4c2d8d9",
+      "source": "ci-actions",
+      "target": "code-graph",
+      "relation_type": "calls_api",
+      "protocol_or_medium": "PR Blast-Radius Overlay CLI",
+      "contracts": [
+        "codegraph-indexer --mode=pr-overlay"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        ".github/workflows/reusable-ai-spec-gate.yml"
+      ],
+      "confidence": "high",
+      "notes": "Executes ephemeral AST blast-radius verification on pull requests",
+      "updated_at": "2026-12-15T06:36:37Z"
+    },
+    {
+      "id": "edge_c0a91024e19e",
+      "source": "ai-mcp-server",
+      "target": "code-graph",
+      "relation_type": "calls_api",
+      "protocol_or_medium": "Cloudflare WorkerEntrypoint RPC",
+      "contracts": [
+        "CodeGraphRPC"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "gateway/src/index.ts",
+        "gateway/wrangler.toml"
+      ],
+      "confidence": "high",
+      "notes": "Federates serverless AST symbol search, call-chain tracing, and blast-radius tools over native service binding",
+      "updated_at": "2026-12-15T06:36:37Z"
+    },
+    {
+      "id": "edge_71d4ef61a701",
+      "source": "code-graph",
+      "target": "repo-topology",
+      "relation_type": "shares_schema",
+      "protocol_or_medium": "Topology Edges & DNA Federation",
+      "contracts": [
+        "topology/repos.json",
+        "topology/edges.json",
+        "metarang.dna.json"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "indexer/cmd/codegraph-indexer/main.go",
+        "gateway/migrations/0002_repo_topology_federation.sql"
+      ],
+      "confidence": "high",
+      "notes": "Ingests 39-repo topology registry, cross-repo edges, and atomic peer locks into Go indexer and D1",
+      "updated_at": "2026-12-15T06:36:37Z"
+    },
+    {
+      "id": "edge_1f4c33924862",
+      "source": "code-graph",
+      "target": "github-bale-router",
+      "relation_type": "publishes_event",
+      "protocol_or_medium": "Cloudflare Service Binding RPC",
+      "contracts": [
+        "BaleRouterRPC.notifyRepo"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "README.md",
+        "gateway/wrangler.toml"
+      ],
+      "confidence": "high",
+      "notes": "Dispatches blast-radius and indexing alerts to working group channels via BaleRouterRPC",
+      "updated_at": "2026-12-15T06:36:37Z"
+    },
+    {
+      "id": "edge_2a5dbe53735b",
+      "source": "shared-sdk",
+      "target": "shared-contracts",
+      "relation_type": "shares_types",
+      "protocol_or_medium": "Protobuf, OpenAPI 3.1 & Arbitrum ABI Codegen",
+      "contracts": [
+        "shared-contracts/proto",
+        "shared-contracts/openapi",
+        "shared-contracts/abi"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "AGENTS.md",
+        "metarang.dna.json"
+      ],
+      "confidence": "high",
+      "notes": "Generates typed TypeScript/Go/Web3 SDK bindings from canonical shared contracts",
+      "updated_at": "2026-12-15T06:36:37Z"
+    },
+    {
+      "id": "edge_6bb3d8f5f894",
+      "source": "core-microservices",
+      "target": "shared-contracts",
+      "relation_type": "shares_schema",
+      "protocol_or_medium": "gRPC Protobuf Service Definitions",
+      "contracts": [
+        "shared-contracts/proto"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "AGENTS.md",
+        "metarang.dna.json"
+      ],
+      "confidence": "high",
+      "notes": "Implements canonical gRPC/Protobuf service contracts",
+      "updated_at": "2026-12-15T06:36:37Z"
+    },
+    {
+      "id": "edge_8f87f9e5dddd",
+      "source": "sso-core",
+      "target": "shared-contracts",
+      "relation_type": "shares_schema",
+      "protocol_or_medium": "OAuth 2.1 / Time-Tunnel Auth Contracts",
+      "contracts": [
+        "shared-contracts/openapi"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "AGENTS.md",
+        "metarang.dna.json"
+      ],
+      "confidence": "high",
+      "notes": "Exposes identity and SSO contracts aligned with shared-contracts",
+      "updated_at": "2026-12-15T06:36:37Z"
+    },
+    {
+      "id": "edge_d4b4b6cbc61b",
+      "source": "web-nextjs",
+      "target": "shared-sdk",
+      "relation_type": "embeds_or_integrates",
+      "protocol_or_medium": "TypeScript & Web3 Client SDK",
+      "contracts": [
+        "@world-of-metarang/shared-sdk"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "AGENTS.md",
+        "metarang.dna.json"
+      ],
+      "confidence": "high",
+      "notes": "Consumes typed API and Web3 hooks via shared-sdk",
+      "updated_at": "2026-12-15T06:36:37Z"
+    },
+    {
+      "id": "edge_d52fb31af0e7",
+      "source": "app-reactjs",
+      "target": "shared-sdk",
+      "relation_type": "embeds_or_integrates",
+      "protocol_or_medium": "TypeScript & Web3 Client SDK",
+      "contracts": [
+        "@world-of-metarang/shared-sdk"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "AGENTS.md",
+        "metarang.dna.json"
+      ],
+      "confidence": "high",
+      "notes": "Consumes typed API, SSO, and viem/wagmi Web3 bindings via shared-sdk",
+      "updated_at": "2026-12-15T06:36:37Z"
+    },
+    {
+      "id": "edge_1e301280fa24",
+      "source": "sso-web",
+      "target": "shared-sdk",
+      "relation_type": "embeds_or_integrates",
+      "protocol_or_medium": "TypeScript Auth Client SDK",
+      "contracts": [
+        "@world-of-metarang/shared-sdk"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "AGENTS.md",
+        "metarang.dna.json"
+      ],
+      "confidence": "high",
+      "notes": "Consumes SSO client bindings from shared-sdk",
+      "updated_at": "2026-12-15T06:36:37Z"
+    },
+    {
+      "id": "edge_64978929be0f",
+      "source": "shop-3d-web",
+      "target": "shared-sdk",
+      "relation_type": "embeds_or_integrates",
+      "protocol_or_medium": "TypeScript Marketplace SDK",
+      "contracts": [
+        "@world-of-metarang/shared-sdk"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "AGENTS.md",
+        "metarang.dna.json"
+      ],
+      "confidence": "high",
+      "notes": "Consumes 3D marketplace API types from shared-sdk",
+      "updated_at": "2026-12-15T06:36:37Z"
+    },
+    {
+      "id": "edge_feb099c4dc84",
+      "source": "blockchain-abi",
+      "target": "shared-contracts",
+      "relation_type": "shares_schema",
+      "protocol_or_medium": "Arbitrum Smart Contract JSON ABIs",
+      "contracts": [
+        "shared-contracts/abi"
+      ],
+      "direction": "bidirectional",
+      "evidence": [
+        "AGENTS.md",
+        "metarang.dna.json"
+      ],
+      "confidence": "high",
+      "notes": "Synchronizes verified 11-contract ecosystem ABIs with shared-contracts",
+      "updated_at": "2026-12-15T06:36:37Z"
+    },
+    {
+      "id": "edge_0693c0f5f002",
+      "source": "executive-specs",
+      "target": "task-hub",
+      "relation_type": "governs_or_tracks",
+      "protocol_or_medium": "Constitutional ADR & Epic Specifications",
+      "contracts": [
+        "EP-INFRA-00",
+        "METARANG-HUB-META"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "AGENTS.md",
+        "metarang.dna.json"
+      ],
+      "confidence": "high",
+      "notes": "Feeds constitutional architecture specs and epic acceptance criteria into task-hub",
+      "updated_at": "2026-12-15T06:36:37Z"
+    },
+    {
+      "id": "edge_389568053d67",
+      "source": "executive-specs",
+      "target": "shared-contracts",
+      "relation_type": "governs_or_tracks",
+      "protocol_or_medium": "API & Tokenomic Contract Governance",
+      "contracts": [
+        "DAO-ADR-Specs"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "AGENTS.md",
+        "metarang.dna.json"
+      ],
+      "confidence": "high",
+      "notes": "Governs architectural breaking-change specifications for shared-contracts",
+      "updated_at": "2026-12-15T06:36:37Z"
     }
   ]
 }

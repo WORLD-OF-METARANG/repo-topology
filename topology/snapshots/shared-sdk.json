@@ -1,0 +1,33 @@
+{
+  "repo": "shared-sdk",
+  "default_branch": "main",
+  "description": "WORLD-OF-METARANG/shared-sdk repository",
+  "local_exists": true,
+  "scanned_at": "2026-12-15T06:36:37Z",
+  "file_count_sample": 23,
+  "sample_paths": [
+    ".gitattributes",
+    ".gitignore",
+    ".releaserc.json",
+    "AGENTS.md",
+    "LICENSE",
+    "README.md",
+    "metarang.dna.json",
+    "package-lock.json",
+    "package.json",
+    "tsconfig.json",
+    ".github/workflows/metarang-core.yml",
+    "scripts/sync-contracts.mjs",
+    "src/index.ts",
+    "src/contracts/abis.ts",
+    "src/contracts/canonicalAuth.ts",
+    "src/contracts/index.ts",
+    "src/sso/index.ts",
+    "src/sso/timeTunnelClient.ts",
+    "src/web3/accountAbstraction.ts",
+    "src/web3/index.ts",
+    "src/web3/transports.ts",
+    "src/web3/wagmiConfig.ts",
+    "tests/sdk.test.mjs"
+  ]
+}
