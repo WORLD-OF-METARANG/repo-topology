@@ -35,7 +35,7 @@
   npm run build
   npm test
   ```
-- **Known CI Gate Defect (P0 `MR-SDK-01-CI-GATE-FIX`):** `.github/workflows/metarang-core.yml` line 55 contains single-brace `${ secrets.GEMINI_API_KEY }` and line 37 omits `security-gate` from `ai-spec-gate.needs`. Always preserve 40-char SHA pinning and zero inline scanner suppressions (`nosemgrep`, `gitleaks:allow`).
+- **Known CI Gate Defect (P0 `MR-SDK-01-CI-GATE-FIX`):** `.github/workflows/metarang-core.yml` line 55 contains single-brace `${ secrets.GEMINI_API_KEY }` and line 37 omits `security-gate` from `ai-spec-gate.needs`. Always preserve 40-char SHA pinning and zero inline SAST or secret-scanner bypass annotations.
 
 ## 4. Autonomous Gemini CLI & MCP Tooling
 - Inspect `code-graph/snapshots/repos/shared-sdk.symbols.json` and call `get_repo_evidence_pack("shared-sdk")` on `audit-engine/mcp/polyrepo-stdio-server.mjs` or `dev_get_repo_topology_impact` on `ai-mcp-server` (`/mcp/dev`) before changing any exported symbol or subpath contract.
