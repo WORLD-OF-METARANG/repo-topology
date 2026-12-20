@@ -1,18 +1,21 @@
-# MR-README-00-INTEL-MESH — Topology Agent Guide Vault (`shared-sdk` / `REPO-007`)
+# MR-README-00-INTEL-MESH — Topology Agent Guide Vault (`20/40` Repositories · Stages 0–5a)
 
 ## English Architecture & Handoff Summary
 
 - **Task-UID:** `MR-README-00-INTEL-MESH`
 - **Parent Hub Issue:** `WORLD-OF-METARANG/task-hub#100`
 - **Target Governance Repository:** `WORLD-OF-METARANG/repo-topology`
-- **Pilot Target:** `WORLD-OF-METARANG/shared-sdk` (`REPO-007`, Baseline SHA `361c05761616fe150fbbd6cc7e2d6eb4ede317b6`, `AUDIT-v2026.12.19-R3`)
+- **Audit Baseline:** `AUDIT-v2026.12.19-R3` · **Coverage:** `20/40` canonical `GEMINI.md` agent guides under `topology/agents-guides/`
 
-### Deliverables
-1. `topology/agents-guides/shared-sdk.GEMINI.md` — Ground-truth Gemini CLI & autonomous agent engineering context for `shared-sdk`, indexing its 4D taxonomy, 47 exported symbols, 5 ESM subpath entrypoints, 5 atomic-lock peers (`shared-contracts`, `sso-core`, `app-reactjs`, `web-nextjs`, `ai-mcp-server`), verified ABI/proto drift alerts, and CI workflow hardening items.
+### Deliverables (Stages 0–5a)
+- Preserves all 17 prior guides (`stage0-pilot` through `stage4-ui-i18n`) and appends `stage5a-portals` (`frontend-engineering`):
+  - `topology/agents-guides/web-nextjs.GEMINI.md` (`REPO-012`)
+  - `topology/agents-guides/app-reactjs.GEMINI.md` (`REPO-013`)
+  - `topology/agents-guides/sso-web.GEMINI.md` (`REPO-014`)
 
 ### Local Verification
 ```bash
-test -s topology/agents-guides/shared-sdk.GEMINI.md
+find topology/agents-guides -name '*.GEMINI.md' | wc -l
 python3 -m json.tool topology/repos.json > /dev/null
 python3 -m json.tool topology/edges.json > /dev/null
 ```
@@ -26,9 +29,6 @@ python3 -m json.tool topology/edges.json > /dev/null
 - **شناسه تسک (`Task-UID`):** `MR-README-00-INTEL-MESH`
 - **ایشوی والد:** `WORLD-OF-METARANG/task-hub#100`
 - **مخزن حاکمیتی:** `WORLD-OF-METARANG/repo-topology`
-- **مخزن پایلوت مرحله صفر:** `WORLD-OF-METARANG/shared-sdk` (`REPO-007` در نسخه بازرسی `AUDIT-v2026.12.19-R3`)
-
-### خروجی‌ها
-1. افزودن راهنمای تخصصی ایجنت هوشمند و Gemini CLI در مسیر `topology/agents-guides/shared-sdk.GEMINI.md` شامل توپولوژی ۵ همتای قفل‌شده، ۴۷ نماد صادرشده، هشدارهای انحراف قراردادها (۱۱ در برابر ۸ ABI) و دستورات اجباری اعتبارسنجی محلی.
+- **پوشش مرحله‌ای:** `۲۰ از ۴۰` راهنمای رسمی ایجنت هوشمند (`*.GEMINI.md`) شامل افزودن ۳ پرتال مرحله ۵الف (`web-nextjs`، `app-reactjs` و `sso-web`).
 
 </div>
