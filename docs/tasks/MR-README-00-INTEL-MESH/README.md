@@ -1,17 +1,18 @@
-# MR-README-00-INTEL-MESH — Topology Agent Guide Vault (`23/40` Repositories · Stages 0–5b)
+# MR-README-00-INTEL-MESH — Topology Agent Guide Vault (`27/40` Repositories · Stages 0–6)
 
 ## English Architecture & Handoff Summary
 
 - **Task-UID:** `MR-README-00-INTEL-MESH`
 - **Parent Hub Issue:** `WORLD-OF-METARANG/task-hub#100`
 - **Target Governance Repository:** `WORLD-OF-METARANG/repo-topology`
-- **Audit Baseline:** `AUDIT-v2026.12.19-R3` · **Coverage:** `23/40` canonical `GEMINI.md` agent guides under `topology/agents-guides/`
+- **Audit Baseline:** `AUDIT-v2026.12.19-R3` · **Coverage:** `27/40` canonical `GEMINI.md` agent guides under `topology/agents-guides/`
 
-### Deliverables (Stages 0–5b)
-- Preserves all 20 prior guides (`stage0-pilot` through `stage5a-portals`) and appends `stage5b-portals` (`frontend-engineering`):
-  - `topology/agents-guides/admin-panel.GEMINI.md` (`REPO-021`)
-  - `topology/agents-guides/shop-3d-web.GEMINI.md` (`REPO-015`)
-  - `topology/agents-guides/faqhub-web.GEMINI.md` (`REPO-016`)
+### Deliverables (Stages 0–6)
+- Preserves all 23 prior guides (`stage0-pilot` through `stage5b-portals`) and appends `stage6-backend` (`backend-distributed`):
+  - `topology/agents-guides/sso-core.GEMINI.md` (`REPO-020`)
+  - `topology/agents-guides/core-microservices.GEMINI.md` (`REPO-019`)
+  - `topology/agents-guides/shop-3d-api.GEMINI.md` (`REPO-022`)
+  - `topology/agents-guides/faqhub-api.GEMINI.md` (`REPO-023`)
 
 ### Local Verification
 ```bash
@@ -29,6 +30,6 @@ python3 -m json.tool topology/edges.json > /dev/null
 - **شناسه تسک (`Task-UID`):** `MR-README-00-INTEL-MESH`
 - **ایشوی والد:** `WORLD-OF-METARANG/task-hub#100`
 - **مخزن حاکمیتی:** `WORLD-OF-METARANG/repo-topology`
-- **پوشش مرحله‌ای:** `۲۳ از ۴۰` راهنمای رسمی ایجنت هوشمند (`*.GEMINI.md`) شامل افزودن ۳ پرتال مرحله ۵ب (`admin-panel`، `shop-3d-web` و `faqhub-web`).
+- **پوشش مرحله‌ای:** `۲۷ از ۴۰` راهنمای رسمی ایجنت هوشمند (`*.GEMINI.md`) شامل افزودن ۴ مخزن بک‌اند مرحله ۶ (`sso-core`، `core-microservices`، `shop-3d-api` و `faqhub-api`).
 
 </div>
