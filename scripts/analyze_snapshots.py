@@ -90,7 +90,7 @@ def extract_edges(snap, now):
 
     for wf_path, wf_txt in wfs.items():
         if "ci-actions" in wf_txt:
-            eid = hashlib.sha1(f"{src}->ci-actions:uses_ci_workflow:{wf_path}".encode()).hexdigest()[:12]
+            eid = hashlib.sha256(f"{src}->ci-actions:uses_ci_workflow:{wf_path}".encode()).hexdigest()[:12]
             edges.append({
                 "id": f"edge_{eid}",
                 "source": src,
@@ -114,7 +114,7 @@ def extract_edges(snap, now):
                 rel = "governs_or_tracks" if target in {"task-hub", "repo-topology"} else "embeds_or_integrates"
                 if path.startswith(".github/workflows/"):
                     continue
-                eid = hashlib.sha1(f"{src}->{target}:{rel}:{path}".encode()).hexdigest()[:12]
+                eid = hashlib.sha256(f"{src}->{target}:{rel}:{path}".encode()).hexdigest()[:12]
                 edges.append({
                     "id": f"edge_{eid}",
                     "source": src,

@@ -1,0 +1,36 @@
+# GEMINI.md — Canonical AI Agent & Gemini CLI Context (`WORLD-OF-METARANG/core-microservices`)
+
+> **Audit Baseline:** `AUDIT-v2026.12.19-R3` · **Baseline SHA:** `0e66b3540b94a59cdce52fe5ea94067404e1f8f3` (`origin/main`)  
+> **4D Taxonomy:** `REPO-019` · `backend-distributed` · `Backend-Go-Laravel` · `Tier-0-Constitutional` · Readiness `95%`
+
+## 1. Repository Role, Stack & Cross-Repo Topology
+- **Repository:** `WORLD-OF-METARANG/core-microservices` (`metarang-core-microservices (go.work: 16 services + shared)`, `AGPL-3.0-only`)
+- **Primary Stack:** Go 1.26.0 Multi-Module Workspace (16 Microservices + shared), gRPC & Protocol Buffers (14 .proto), Kong 3.0 Declarative Gateway, MySQL 8, Redis 7, Socket.IO v4, Istio/Kubernetes, Prometheus/Grafana
+- **Footprint:** `1335` tracked files, `169,896` non-test code LOC, `3773` exported symbols, `2388` automated test cases (504 test files across services/* and tests/* (2,388 top-level Test*/Benchmark*/Fuzz* functions, ~1,305 t.Run subtests, 95,768 test LOC); host Go 1.24.3 requires Go 1.26.0 toolchain to compile workspace; 3 services (commercial, social, training) have 0 source-adjacent unit tests and tests/database has only 2 concurrency test files).
+- **Key Entrypoints:** `go.work`, `services/auth-service/cmd/server/main.go`, `services/commercial-service/cmd/server/main.go`, `services/financial-service/cmd/server/main.go`, `services/features-service/cmd/server/main.go`, `services/buildings-service/cmd/server/main.go`, `services/storage-service/cmd/server/main.go`, `services/websocket-gateway/cmd/server/main.go`, `services/health-check-service/main.go`, `shared/cmd/migrate/main.go`
+- **Atomic-Lock Peers:** `shared-contracts`, `sso-core`, `security-http3-api`, `ai-mcp-server`, `app-reactjs`, `web-nextjs`, `ci-actions`
+- **Mapped Bale Working Group:** `repo:core-microservices (team_chat_id: 5703121948, github-bale-router/kv-seed.json)`
+
+## 2. Active Security, Architecture & CI Guardrails (Do Not Regress)
+- **`SEC-CORE-01` (CRITICAL) — `services/auth-service/internal/repository/token_repository.go:9,84-98,173-183; services/auth-service/internal/handler/http_auth_account.go:225-255; kong/kong.yml:528; shared/pkg/helpers/id_generator.go:59-66`:** Predictable bearer access tokens generated with math/rand seeded from time.Now().UnixNano() instead of crypto/rand, combined with publicly exposed unauthenticated POST /api/auth/validate via Kong acting as a live token oracle; shared/pkg/helpers/id_generator.go also uses non-cryptographic math/rand.
+- **`SEC-CORE-02` (CRITICAL) — `services/storage-service/internal/handler/http_handler.go:57-74,109-202,258-285; services/storage-service/internal/service/chunk_manager.go:112-154,223-240; kong/kong.yml:160-191`:** Unauthenticated, unthrottled arbitrary file upload on POST /api/upload with unbounded io.ReadAll(file), zero MIME/magic-byte or extension validation, preserved .html/.svg/.js extensions, and inline http.ServeFile serving on /uploads/ without nosniff or Content-Disposition: attachment (Stored XSS + OOM/disk DoS).
+- **`SEC-CORE-03` (CRITICAL) — `services/features-service/internal/service/marketplace_service.go:180-211,306-330,1261-1355`:** Double-refund and double-spend race conditions: RejectBuyRequest and DeleteBuyRequest credit buyer wallets via AddBalance without DB transactions, FOR UPDATE locks, or idempotency keys before deleting locked_assets/buy_requests; handleLimitedFeature and buyFromRGB also execute without transactions or rollback refunds.
+- **`SEC-CORE-04` (CRITICAL) — `services/commercial-service/internal/repository/wallet_repository.go:258-378; services/commercial-service/internal/service/wallet_service.go:127-187`:** commercial-service UnlockBalance credits wallets before DELETE FROM locked_assets LIMIT 1 and ignores RowsAffected() (phantom balance minting); LockBalance/UnlockBalance skip decimalFromAmount sign/NaN checks (negative LockBalance credits wallet), and legacy repo methods interpolate asset via fmt.Sprintf without validWalletAsset().
+- **`SEC-CORE-05` (HIGH) — `services/{calendar,dynasty,levels,notifications,social,storage,support,training}-service/cmd/server/main.go; services/{buildings,commercial,features,financial}-service/cmd/server/main.go; shared/pkg/auth/interceptor.go:64-67`:** 8 of 13 gRPC servers omit auth.UnaryServerInterceptor completely, 4 fail-open if auth-service dial fails at boot, 0/13 attach StreamServerInterceptor, and a single static INTERNAL_SERVICE_SECRET grants unrestricted impersonation across every RPC.
+- **`SEC-CORE-06` (HIGH) — `shared/pkg/grpc/tls.go:15-32,45-75; services/financial-service/internal/service/order_payment.go:159-182; services/financial-service/internal/sadad/client.go:358-364; services/auth-service/internal/service/auth_service.go:392-395; services/websocket-gateway/internal/hub/hub.go:173-176`:** Default plaintext gRPC (GRPC_TLS_ENABLED=false, TLS 1.2 floor) and plaintext HTTP/1.1 non-compliant with security-http3-api; unauthenticated Sadad /api/order/callback allows cancelling any pending order via sequential OrderId + dumps raw payment PII/SignData to logs; bearer tokens passed in URL query strings (?token=) on OAuth redirect & WebSocket handshake + credentialed CORS reflection in websocket-gateway & k8s Kong config.
+- **`SEC-CORE-07` (MEDIUM) — `services/*/Dockerfile (all 16: GOSUMDB=off); services/storage-service/{Dockerfile,docker-entrypoint.sh,internal/ftp/client.go}; k8s/istio/virtual-services.yaml; .github/workflows/metarang-core.yml:37; query; .gopls/settings.json`:** Supply-chain & infra gaps: GOSUMDB=off in all 16 Dockerfiles, root storage-service entrypoint with chmod 777 fallback and plaintext FTP without mutex, 0/15 k8s securityContext, missing HTTP server timeouts in 13/16 services, broken Istio VirtualService ports (50051/3000), ai-spec-gate missing security-gate dependency, and stray committed artifacts (query, .gopls/settings.json).
+
+## 3. Mandatory Verification & Issue-First Governance Workflow
+- **No Direct Main Commits:** Every change requires an approved `WORLD-OF-METARANG/task-hub` `Task-UID`, DCO sign-off (`git commit -s`), valid `Citizen-ID` (`HM-\d{4,10}`), and `Closes WORLD-OF-METARANG/core-microservices#<issue>` in the 4-section bilingual PR template.
+- **Mandatory Local Verification Commands:**
+  ```bash
+make test-unit
+make test-services
+make lint
+make kong-validate
+  ```
+- **Zero-Override Invariants:** Enforce strict `LF` line endings, 40-char Commit SHA pinning for third-party GitHub Actions, sequential AI queueing (`ai-spec-gate.needs: [governance, security-gate]`), zero hardcoded secrets/tokens, and zero inline scanner bypass directives.
+- **7-Language Parity & Task Handoff:** Keep root `README.md` synchronized with `docs/i18n/README.{fa,ar,ru,zh,tr,ja}.md` (`dir="rtl"` for `fa`/`ar`, `dir="ltr"` for others) and record every deliverable in bilingual `docs/tasks/<TASK-UID>/README.md`.
+
+## 4. Autonomous Gemini CLI & Edge MCP Tooling
+- Inspect `code-graph/snapshots/repos/core-microservices.symbols.json` and query `get_repo_evidence_pack("core-microservices")` on `audit-engine/mcp/polyrepo-stdio-server.mjs` or `dev_get_repo_topology_impact` on `ai-mcp-server` (`/mcp/dev`) before changing any contract, auth/RBAC boundary, or database schema.
