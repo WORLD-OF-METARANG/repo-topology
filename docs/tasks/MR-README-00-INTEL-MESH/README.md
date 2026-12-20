@@ -30,7 +30,7 @@ python3 -m json.tool topology/edges.json > /dev/null
 - **شناسه تسک (`Task-UID`):** `MR-README-00-INTEL-MESH`
 - **ایشوی والد:** `WORLD-OF-METARANG/task-hub#100`
 - **مخزن حاکمیتی:** `WORLD-OF-METARANG/repo-topology`
-- **پوشش مرحله‌ای:** `۳۷ از ۴۰` راهنمای رسمی ایجنت هوشمند (`*.GEMINI.md`) شامل افزودن ۴ مخزن بک‌اند مرحله ۶ (`sso-core`، `core-microservices`، `shop-3d-api` و `faqhub-api`).
+- **پوشش مرحله‌ای:** `۴۰ از ۴۰` راهنمای رسمی ایجنت هوشمند (`*.GEMINI.md`) شامل افزودن ۴ مخزن بک‌اند مرحله ۶ (`sso-core`، `core-microservices`، `shop-3d-api` و `faqhub-api`).
 
 </div>
 
@@ -42,3 +42,6 @@ python3 -m json.tool topology/edges.json > /dev/null
 
 ### Stage `stage8a-web3` Append (`37/40`)
 - Added `topology/agents-guides/{token-psc,token-psd,defi-uniswap-liquidity,blockchain-abi}.GEMINI.md`.
+
+### Stage `stage8b-web3` Final Append (`40/40 COMPLETE`)
+- Added `topology/agents-guides/{contracts-citizen-levels,contracts-sovereign-assets,dao-governance}.GEMINI.md`, completing **40/40** canonical AI agent guides across `WORLD-OF-METARANG`.
