@@ -1,7 +1,7 @@
 {
   "version": "2.2.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-15T06:36:37Z",
+  "updated_at": "2026-12-21T07:42:00Z",
   "edges": [
     {
       "id": "edge_04a9db92f277",
@@ -1939,6 +1939,63 @@
       "confidence": "high",
       "notes": "Governs architectural breaking-change specifications for shared-contracts",
       "updated_at": "2026-12-15T06:36:37Z"
+    },
+    {
+      "id": "edge-fb3fbb8960c7f123",
+      "source": "multiverse-foundation",
+      "target": "shared-contracts",
+      "type": "consumes-contract",
+      "evidence": "IDEA-RFC-001 / REPO-041 onboarding",
+      "confidence": 1.0
+    },
+    {
+      "id": "edge-945d85a3147fd784",
+      "source": "multiverse-foundation",
+      "target": "code-graph",
+      "type": "reads-ast-snapshots",
+      "evidence": "IDEA-RFC-001 / REPO-041 onboarding",
+      "confidence": 1.0
+    },
+    {
+      "id": "edge-c81b566d6702706b",
+      "source": "multiverse-foundation",
+      "target": "audit-engine",
+      "type": "reads-forensic-bottlenecks",
+      "evidence": "IDEA-RFC-001 / REPO-041 onboarding",
+      "confidence": 1.0
+    },
+    {
+      "id": "edge-8c3bac6371c85832",
+      "source": "multiverse-foundation",
+      "target": "ci-actions",
+      "type": "enforces-zero-override-ci",
+      "evidence": "IDEA-RFC-001 / REPO-041 onboarding",
+      "confidence": 1.0
+    },
+    {
+      "id": "edge-8b44f17cdd5df333",
+      "source": "multiverse-foundation",
+      "target": "task-hub",
+      "type": "feeds-mfl-quadratic-cascade",
+      "evidence": "IDEA-RFC-001 / REPO-041 onboarding",
+      "confidence": 1.0
+    },
+    {
+      "id": "edge-9e5073310b804171",
+      "source": "ai-mcp-server",
+      "target": "multiverse-foundation",
+      "type": "exposes-mfl-synthesizer-tool",
+      "evidence": "IDEA-RFC-001 / REPO-041 onboarding",
+      "confidence": 1.0
+    },
+    {
+      "id": "edge-767f574682360353",
+      "source": "web-nextjs",
+      "target": "multiverse-foundation",
+      "type": "pilots-mfl-branch-bundle",
+      "evidence": "IDEA-RFC-001 / REPO-041 onboarding",
+      "confidence": 1.0
     }
-  ]
+  ],
+  "total_edges": 111
 }
