@@ -54,5 +54,9 @@
     "ci_caller_workflow": ".github/workflows/metarang-core.yml",
     "dao_public_decision_scope": "architectural-or-tokenomic-breaking-change",
     "mcp_exposure": "/mcp/dev"
-  }
+  },
+  "total_repositories_tracked": 41,
+  "atomic_lock_peers": [
+    "multiverse-foundation"
+  ]
 }
