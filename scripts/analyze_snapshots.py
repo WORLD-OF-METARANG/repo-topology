@@ -4,18 +4,37 @@ import re
 import sys
 from datetime import datetime, timezone
 
-ORG_REPOS = {
-    ".github", "admin-panel", "ai-mcp-server", "ai-npc-engine", "app-reactjs",
-    "assets-3d-models", "blockchain-abi", "ci-actions", "contracts-citizen-levels",
-    "contracts-sovereign-assets", "core-algorithms", "core-microservices",
-    "dao-governance", "defi-uniswap-liquidity", "faqhub-api", "faqhub-web",
-    "geo-maps", "github-bale-router", "i18n-engine", "map-api", "map-web",
-    "metarang-media", "repo-topology", "security-http3-api", "shop-3d-api",
-    "shop-3d-web", "sso-core", "sso-web", "task-hub", "token-psc", "token-psd",
-    "ui-ux", "web-nextjs", "world-3d-client", "world-3d-server"
-}
+from pathlib import Path
 
-def detect_stack_and_role(snap):
+REPO_ROOT = Path(__file__).resolve().parents[1]
+
+
+def load_org_repos(repos_json_path: Path = REPO_ROOT / "topology" / "repos.json") -> set[str]:
+    if not repos_json_path.is_file():
+        return set()
+    data = json.loads(repos_json_path.read_text(encoding="utf-8"))
+    return {
+        str(r.get("name") or "").strip()
+        for r in (data.get("repositories") or data.get("repos") or [])
+        if isinstance(r, dict) and str(r.get("name") or "").strip()
+    }
+
+
+def load_role_map(repos_json_path: Path = REPO_ROOT / "topology" / "repos.json") -> dict[str, str]:
+    if not repos_json_path.is_file():
+        return {}
+    data = json.loads(repos_json_path.read_text(encoding="utf-8"))
+    return {
+        str(r["name"]): str(r.get("role") or r.get("science_branch") or r.get("layer") or "unclassified")
+        for r in (data.get("repositories") or data.get("repos") or [])
+        if isinstance(r, dict) and r.get("name")
+    }
+
+
+ORG_REPOS = load_org_repos()
+
+
+def detect_stack_and_role(snap, role_map=None):
     repo = snap["repo"]
     kf = snap.get("key_files", {})
     wfs = snap.get("workflows", {})
@@ -44,33 +63,24 @@ def detect_stack_and_role(snap):
     if any(p.endswith(".glb") or p.endswith(".gltf") or p.endswith(".fbx") for p in paths):
         stack.append("3D Assets")
 
-    role_map = {
-        ".github": "org-profile-and-templates",
-        "admin-panel": "admin-dashboard",
-        "ai-mcp-server": "mcp-and-ai-tooling",
-        "ai-npc-engine": "ai-npc-runtime",
-        "app-reactjs": "web-client-react",
-        "ci-actions": "shared-ci-cd",
-        "task-hub": "task-governance-hub",
-        "repo-topology": "topology-registry",
-    }
-    role = role_map.get(repo, "unclassified")
+    resolved_roles = role_map if role_map is not None else load_role_map()
+    role = resolved_roles.get(repo, "unclassified")
 
     exposes = []
     if "mcp" in repo or "mcp" in blob:
         exposes.append("MCP tools/endpoints")
     if "api" in repo or "/api/" in blob or "grpc" in blob:
         exposes.append("API/RPC interface")
-    if "web" in repo or "app-reactjs" in repo or "admin-panel" in repo:
+    if "web" in repo or "reactjs" in repo or "admin" in repo:
         exposes.append("Web UI")
 
     consumes = []
-    if "ci-actions" in blob:
-        consumes.append("ci-actions@v2")
-    if "task-hub" in blob:
-        consumes.append("task-hub")
-    if "repo-topology" in blob:
-        consumes.append("repo-topology")
+    for target in sorted(ORG_REPOS):
+        if target != repo and target in blob:
+            if target == "ci-actions":
+                consumes.append("ci-actions@v2")
+            elif target in {"task-hub", "repo-topology"}:
+                consumes.append(target)
 
     entry_points = [p for p in paths if re.search(r"(main\.(go|py|ts|js)|index\.(ts|tsx|js|jsx)|server\.(go|ts|js|py)|worker\.(ts|js))$", p)][:8]
 
@@ -82,10 +92,12 @@ def detect_stack_and_role(snap):
         "consumes": sorted(set(consumes)),
     }
 
-def extract_edges(snap, now):
+
+def extract_edges(snap, now, org_repos=None):
     src = snap["repo"]
     kf = snap.get("key_files", {})
     wfs = snap.get("workflows", {})
+    active_repos = org_repos if org_repos is not None else load_org_repos()
     edges = []
 
     for wf_path, wf_txt in wfs.items():
@@ -107,7 +119,7 @@ def extract_edges(snap, now):
 
     combined_sources = {**{f"key_files/{k}": v for k, v in kf.items()}, **wfs}
     for path, text in combined_sources.items():
-        for target in sorted(ORG_REPOS):
+        for target in sorted(active_repos):
             if target == src:
                 continue
             if re.search(rf"\b{re.escape(target)}\b", text):
@@ -144,7 +156,7 @@ def main():
     if not targets:
         targets = state.get("pending_repos", [])[:5]
 
-    repos_by_name = {r["name"]: r for r in repos_doc.get("repos", [])}
+    repos_by_name = {r["name"]: r for r in (repos_doc.get("repositories") or repos_doc.get("repos") or [])}
     edges_by_id = {e["id"]: e for e in edges_doc.get("edges", [])}
     analyzed_set = set(state.get("analyzed_repos", []))
     pending_list = list(state.get("pending_repos", []))
