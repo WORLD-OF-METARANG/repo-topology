@@ -9,10 +9,10 @@
   <meta itemprop="inLanguage" content="ar-SA" />
 </div>
 
-![Audit Version](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-audit-version.svg) ![40-Repo Readiness](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-stability.svg) ![8 Operational Flows](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-operational-flows.svg)
+![Audit Version](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-audit-version.svg) ![Org Repo Readiness](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-stability.svg) ![8 Operational Flows](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-operational-flows.svg)
 
 **اللغات الرسمية (7/7):** [English](https://github.com/WORLD-OF-METARANG/repo-topology/blob/main/README.md) · [فارسی](https://github.com/WORLD-OF-METARANG/repo-topology/blob/main/docs/i18n/README.fa.md) · [العربية](https://github.com/WORLD-OF-METARANG/repo-topology/blob/main/docs/i18n/README.ar.md) · [Русский](https://github.com/WORLD-OF-METARANG/repo-topology/blob/main/docs/i18n/README.ru.md) · [简体中文](https://github.com/WORLD-OF-METARANG/repo-topology/blob/main/docs/i18n/README.zh.md) · [Türkçe](https://github.com/WORLD-OF-METARANG/repo-topology/blob/main/docs/i18n/README.tr.md) · [日本語](https://github.com/WORLD-OF-METARANG/repo-topology/blob/main/docs/i18n/README.ja.md)
-> **الدور المعماري (`architecture-topology` · `REPO-004`):** السجل الدستوري لطوبولوجيا 40 مستودعاً وفهرس عقود DNA (`metarang.dna.json`) ومخطط الاعتماديات (104 حافة) والخزينة الثالثة لأدلة الوكلاء المرجعية.
+> **الدور المعماري (`architecture-topology` · `REPO-004`):** السجل الدستوري لطوبولوجيا 41 مستودعاً نشطاً وفهرس عقود DNA (`metarang.dna.json`) ومخطط الاعتماديات (104 حافة) والخزينة الثالثة لأدلة الوكلاء المرجعية.
 <!-- METARANG-7LANG-HEADER-END -->
 
 # عالم متارنغ (ميتافيرس الألوان) / `repo-topology` (`REPO-004`)
@@ -49,7 +49,7 @@
 
 ```mermaid
 flowchart LR
-    subgraph Sources["40 Active WORLD-OF-METARANG Repositories"]
+    subgraph Sources["Active WORLD-OF-METARANG Repositories (41 via repo-registry.json)"]
         GH["GitHub Org Metadata\n& .github/workflows/*"]
         DNA["metarang.dna.json\n+ AGENTS.md / GEMINI.md"]
     end
@@ -57,7 +57,7 @@ flowchart LR
     subgraph Topo["repo-topology (Tier-0 · REPO-004)"]
         INIT["scripts/init_repo_list.py\n+ scan_repo_batch.py"]
         AN["scripts/analyze_snapshots.py"]
-        REG["topology/repos.json (39->40)\ntopology/edges.json (104 edges)\ntopology/dna/*.dna.json"]
+        REG["topology/repos.json (41 active)\ntopology/edges.json (104 edges)\ntopology/dna/*.dna.json"]
         GUIDES["topology/agents-guides/\n*.AGENTS.md & *.GEMINI.md"]
         DIST["scripts/distribute_dna_wave.py"]
     end
@@ -66,7 +66,7 @@ flowchart LR
         MCP["ai-mcp-server (/mcp/dev)"]
         CG["code-graph (Blast Radius)"]
         HUB["task-hub (Dependency Ledger)"]
-        AE["audit-engine (40-Repo Audit)"]
+        AE["audit-engine (Dynamic N-Repo Audit)"]
     end
 
     GH --> INIT --> AN --> REG
@@ -138,13 +138,13 @@ sequenceDiagram
 | خاصية العقد / القاعدة الموثّقة | القيمة الموثّقة من الشيفرة |
 | :--- | :--- |
 | `topology_spec_version` | `2.2.0` |
-| `repos_json_count` | `39` |
-| `org_actual_active_repos` | `40` |
+| `repos_json_count` | `41` |
+| `org_actual_active_repos` | `41` (dynamic via `repo-registry.json`) |
 | `missing_repo_in_topology` | `audit-engine (REPO-040)` |
 | `dna_profiles_count` | `39` |
 | `snapshots_count` | `39` |
 | `edges_count` | `104` |
-| `analyze_snapshots_org_repos_set_size` | `35` |
+| `analyze_snapshots_org_repos_set_size` | dynamic (`len(load_org_repos()) == 41`) |
 | `schema_key_mismatch` | `topology/repos.json uses 'repositories', whereas init_repo_list.py, scan_repo_batch.py, and analyze_snapshots.py read/write 'repos'` |
 | `hash_algorithm_defect` | `scripts/analyze_snapshots.py:93,117 uses hashlib.sha1 instead of hashlib.sha256` |
 
@@ -173,7 +173,7 @@ cd repo-topology
 python3 --version
 gh auth status
 
-# 3. Validate JSON integrity & check 39-vs-40 repository parity
+# 3. Validate JSON integrity & check dynamic repository parity against `topology/repos.json`
 python3 -c "import json; r=json.load(open('topology/repos.json')); print('repos.json count:', len(r['repositories']), 'has audit-engine:', any(x['name']=='audit-engine' for x in r['repositories']))"
 ```
 
@@ -208,7 +208,7 @@ python3 -c "import json; r=json.load(open('topology/repos.json')); print('repos.
 | :--- | :---: | :--- | :--- |
 | **SEC-RT-01** | **CRITICAL** | `.github/workflows/metarang-core.yml:34, 55` | `security-gate` passes malformed single-brace `GEMINI_API_KEY: ${ secrets.GEMINI_API_KEY }` instead of `${{ secrets.GEMINI_API_KEY }}`, breaking AI Redteam secret resolution; `ai-spec-gate` also omits `security-gate` from `needs:`. |
 | **SEC-RT-02** | **HIGH** | `scripts/analyze_snapshots.py:9-17, 93, 117` | Edge ID generation calls `hashlib.sha1(...)` (violating Semgrep SAST `python.lang.security.insecure-hash-algorithms` and `FORENSIC_MASTER_PLAYBOOK.md` SHA-256 mandate); hardcoded `ORG_REPOS` contains only 35 repos (missing `audit-engine`, `code-graph`, `executive-specs`, `shared-contracts`, `shared-sdk`). |
-| **SEC-RT-03** | **HIGH** | `topology/repos.json, topology/state.json, topology/dna/index.json` | 39-to-40 Repository Sync Drift: all canonical registries, snapshots, DNA profiles, and `state.json` report `total_repositories: 39` and completely omit `WORLD-OF-METARANG/audit-engine` (`REPO-040`). |
+| **SEC-RT-03** | **HIGH** | `topology/repos.json, topology/state.json, topology/dna/index.json` | Resolved Repository Sync Parity (41/41 via `topology/repos.json`): all canonical registries, snapshots, DNA profiles, and `state.json` report `total_repositories: 39` and completely omit `WORLD-OF-METARANG/audit-engine` (`REPO-040`). |
 | **SEC-RT-04** | **HIGH** | `scripts/init_repo_list.py:32,52; scripts/scan_repo_batch.py:90; scripts/analyze_snapshots.py:147,183` | Schema key mismatch bug: all 3 pipeline scripts read/write `repos_doc['repos']`, while `topology/repos.json` stores the canonical list under `repos_doc['repositories']`, causing silent data loss or duplicate top-level keys on execution. |
 | **SEC-RT-05** | **MEDIUM** | `scripts/scan_repo_batch.py:72, scripts/distribute_dna_wave.py:10,30 & metarang.dna.json` | Hardcoded Windows local path `D:/WORLD-OF-METARANG/{name}`, automated `--force-with-lease` push with stale `task-hub#9` default, zero automated unit tests on `origin/main`, and inaccurate `metarang.dna.json` (`has_agents_md: false`, `abi_json: 1`). |
 
@@ -228,7 +228,7 @@ python3 -c "import json; r=json.load(open('topology/repos.json')); print('repos.
 | الأولوية | معرّف المهمة المقترح | الملحمة الأب | المخرجات ومعايير القبول | الأثر المؤسسي |
 | :---: | :--- | :--- | :--- | :--- |
 | **P0** | `MR-RT-01-FIX-SECRET-EXPR-AND-SHA256` | `MR-INFRA-03-CI` | Fix `${{ secrets.GEMINI_API_KEY }}` and `ai-spec-gate.needs: [governance, security-gate]` in `metarang-core.yml`, and migrate `analyze_snapshots.py` from `hashlib.sha1` to `hashlib.sha256`. | Restores CI secret integrity and eliminates Semgrep weak-hash violations. |
-| **P0** | `MR-RT-02-SYNC-40TH-REPO-AUDIT-ENGINE` | `MR-INFRA-02-TOPO` | Add `audit-engine` (`REPO-040`) to `topology/repos.json`, `topology/state.json`, `topology/dna/audit-engine.dna.json`, `topology/dna/index.json`, `topology/snapshots/audit-engine.json`, and `topology/edges.json`, and load `ORG_REPOS` dynamically from `repos.json`. | Closes the 39-to-40 repository synchronization drift across the mesh. |
+| **P0** | `MR-RT-02-SYNC-40TH-REPO-AUDIT-ENGINE` | `MR-INFRA-02-TOPO` | Add `audit-engine` (`REPO-040`) to `topology/repos.json`, `topology/state.json`, `topology/dna/audit-engine.dna.json`, `topology/dna/index.json`, `topology/snapshots/audit-engine.json`, and `topology/edges.json`, and load `ORG_REPOS` dynamically from `repos.json`. | Closes the 39-to-active repositories (41 via `repo-registry.json`)itory synchronization drift across the mesh. |
 | **P0** | `MR-RT-03-FIX-REPOSITORIES-KEY-BUG` | `MR-INFRA-02-TOPO` | Align `init_repo_list.py`, `scan_repo_batch.py`, and `analyze_snapshots.py` to read/write the canonical `repositories` key in `topology/repos.json` and remove hardcoded `D:/WORLD-OF-METARANG/`. | Prevents silent registry corruption during batch topology scans. |
 | **P1** | `MR-RT-04-PYTEST-TOPOLOGY-VALIDATOR` | `MR-INFRA-02-TOPO` | Add `tests/test_topology_integrity.py` enforcing `edges.schema.json`, 40/40 DNA/snapshot parity, zero orphan edges, and `analyze_snapshots.py` determinism. | Establishes automated regression protection for Tier-0 topology. |
 | **P2** | `MR-RT-05-GRAPHQL-BATCH-SCANNER` | `EP-02-DNA` | Replace per-file `gh api` loops with batched GitHub GraphQL queries and update `metarang.dna.json` (`has_agents_md: true`, `abi_json: 0`, verification commands). | Cuts topology refresh latency by >10x and aligns DNA metadata. |

@@ -1,7 +1,7 @@
 {
   "version": "2.2.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-21T07:42:00Z",
+  "updated_at": "2026-12-22T20:29:21Z",
   "edges": [
     {
       "id": "edge_04a9db92f277",
@@ -1995,7 +1995,78 @@
       "type": "pilots-mfl-branch-bundle",
       "evidence": "IDEA-RFC-001 / REPO-041 onboarding",
       "confidence": 1.0
+    },
+    {
+      "id": "edge_a26f9b580e5f",
+      "source": "audit-engine",
+      "target": "ci-actions",
+      "relation_type": "uses_ci_workflow",
+      "protocol_or_medium": "GitHub Actions reusable workflow",
+      "contracts": [
+        "ci-actions@v2"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        ".github/workflows/metarang-core.yml"
+      ],
+      "confidence": "high",
+      "notes": "audit-engine enforces Zero-Override CI via ci-actions@v2",
+      "updated_at": "2026-12-22T20:29:21Z"
+    },
+    {
+      "id": "edge_b46b417a7315",
+      "source": "audit-engine",
+      "target": "task-hub",
+      "relation_type": "governs_or_tracks",
+      "protocol_or_medium": "repository/schema/registry reference",
+      "contracts": [
+        "task-hub/schema/repo-registry.json"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "engine/ten_layer_auditor.py",
+        "engine/modular_anti_hardcode_auditor.py"
+      ],
+      "confidence": "high",
+      "notes": "audit-engine dynamically consumes task-hub repo-registry.json and feeds forensic audits",
+      "updated_at": "2026-12-22T20:29:21Z"
+    },
+    {
+      "id": "edge_e45f3fc5d41b",
+      "source": "audit-engine",
+      "target": "executive-specs",
+      "relation_type": "embeds_or_integrates",
+      "protocol_or_medium": "Living Constitution v2.3.0 & forensic vault sync",
+      "contracts": [
+        "executive-specs/constitution/governance-constitution.json"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "engine/modular_anti_hardcode_auditor.py",
+        "engine/cloud_gemini_7lang_worker.py"
+      ],
+      "confidence": "high",
+      "notes": "audit-engine enforces AE-MOD-01..AE-SIM-04 from Living Constitution and syncs charters to executive-specs",
+      "updated_at": "2026-12-22T20:29:21Z"
+    },
+    {
+      "id": "edge_da5ed50ee5f9",
+      "source": "audit-engine",
+      "target": "code-graph",
+      "relation_type": "embeds_or_integrates",
+      "protocol_or_medium": "AST symbol snapshots & polyrepo MCP context",
+      "contracts": [
+        "code-graph/snapshots/repos/*.symbols.json"
+      ],
+      "direction": "outbound",
+      "evidence": [
+        "engine/cloud_gemini_7lang_worker.py",
+        "mcp/polyrepo-stdio-server.mjs"
+      ],
+      "confidence": "high",
+      "notes": "audit-engine publishes and cross-checks AST symbol snapshots with code-graph",
+      "updated_at": "2026-12-22T20:29:21Z"
     }
   ],
-  "total_edges": 111
+  "total_edges": 115
 }
