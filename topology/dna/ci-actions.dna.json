@@ -1,11 +1,11 @@
 {
-  "dna_schema_version": "1.0.0",
+  "dna_schema_version": "2.1.0",
   "generated_at": "2026-12-14T07:39:45Z",
   "identity": {
     "repo": "ci-actions",
     "organization": "WORLD-OF-METARANG",
     "visibility": "public",
-    "license": "AGPL-3.0",
+    "license": "AGPL-3.0-only",
     "layer": "core",
     "architecture_group": "Core Cortex",
     "science_branch": "devsecops-automation",
@@ -35,17 +35,22 @@
     "web3_client_stack": []
   },
   "pre_merge_refactor_guards": {
-    "atomic_lock_peers": [],
-    "breaking_change_globs": [
-      "**/*.proto",
-      "**/*openapi*.*",
-      "**/*swagger*.*",
-      "**/*.sol",
-      "**/*.abi",
-      "**/migrations/*.sql",
-      "wrangler.toml"
+    "atomic_lock_peers": [
+      "task-hub",
+      "github-bale-router",
+      "security-http3-api",
+      "audit-engine",
+      ".github",
+      "code-graph"
     ],
-    "mandatory_verification_commands": [],
+    "breaking_change_globs": [
+      ".github/workflows/reusable-*.yml",
+      "actions/**/action.yml",
+      "configs/**"
+    ],
+    "mandatory_verification_commands": [
+      "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. pytest -v tests/"
+    ],
     "require_code_graph_blast_radius": true,
     "require_task_hub_linked_issue": true
   },
@@ -54,5 +59,37 @@
     "ci_caller_workflow": ".github/workflows/metarang-core.yml",
     "dao_public_decision_scope": "architectural-or-tokenomic-breaking-change",
     "mcp_exposure": "/mcp/dev"
-  }
+  },
+  "organization": "WORLD-OF-METARANG",
+  "repo_id": "REPO-003",
+  "operational_alias_id": "REPO-038",
+  "repo_slug": "ci-actions",
+  "layer": "core",
+  "science_branch": "devsecops-automation",
+  "ci_profile": "github-actions",
+  "license": "AGPL-3.0-only",
+  "governance_mode": "single-point-of-entry",
+  "issue_guard": "bug-only-locked",
+  "owning_teams": [
+    "devsecops-automation"
+  ],
+  "deployment_plane": "declarative-schema-or-ci",
+  "criticality_tier": "Tier-0-Constitutional",
+  "primary_stack": [
+    "GitHub Actions Reusable Workflows",
+    "Composite DevSecOps Actions",
+    "Python 3.12 Governance Arbiters",
+    "Semgrep & Gitleaks Security Rules"
+  ],
+  "atomic_lock_peers": [
+    "task-hub",
+    "github-bale-router",
+    "security-http3-api",
+    "audit-engine",
+    ".github",
+    "code-graph"
+  ],
+  "mandatory_verification_commands": [
+    "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. pytest -v tests/"
+  ]
 }

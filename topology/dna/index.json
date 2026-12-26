@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-14T13:58:02Z",
-  "total_profiles": 39,
+  "updated_at": "2026-12-26T13:50:00Z",
+  "total_profiles": 41,
   "repos": [
     ".github",
     "admin-panel",
@@ -9,6 +9,7 @@
     "ai-npc-engine",
     "app-reactjs",
     "assets-3d-models",
+    "audit-engine",
     "blockchain-abi",
     "ci-actions",
     "code-graph",
@@ -27,6 +28,7 @@
     "map-api",
     "map-web",
     "metarang-media",
+    "multiverse-foundation",
     "repo-topology",
     "security-http3-api",
     "shared-contracts",

@@ -1,0 +1,58 @@
+{
+  "dna_schema_version": "2.3.0",
+  "schema_version": "2.3.0",
+  "repo_id": "REPO-041",
+  "repo_slug": "multiverse-foundation",
+  "full_name": "WORLD-OF-METARANG/multiverse-foundation",
+  "license": "AGPL-3.0-only",
+  "visibility": "PUBLIC",
+  "science_branch": "ai-mcp-graph",
+  "layer": "core",
+  "group": "AI & MCP",
+  "criticality_tier": "tier-1-core-runtime",
+  "deployment_plane": "compiler-edge-iot-mesh",
+  "stateless_execution": true,
+  "mfl_core_loc_budget": 1000,
+  "device_compatibility_tiers": [
+    "tier1-mcu-c99",
+    "tier2-gateway-edge",
+    "tier3-web-wasm-ts",
+    "tier4-spatial-unity-mcp"
+  ],
+  "atomic_lock_peers": [
+    "task-hub",
+    "ci-actions",
+    "audit-engine",
+    "executive-specs",
+    "repo-topology",
+    "github-bale-router",
+    "code-graph",
+    "ai-mcp-server",
+    "metarang-media",
+    ".github",
+    "shared-contracts",
+    "shared-sdk"
+  ],
+  "governance_mode": "single-point-of-entry",
+  "issue_guard": "bug-only-locked",
+  "ci_actions_version": "ci-actions@v2",
+  "verification_commands": [
+    "python3 -m compileall -q src scripts tests",
+    "pytest -v"
+  ],
+  "identity": {
+    "repo": "multiverse-foundation",
+    "organization": "WORLD-OF-METARANG",
+    "visibility": "public",
+    "license": "AGPL-3.0-only",
+    "layer": "core",
+    "architecture_group": "AI & MCP",
+    "science_branch": "ai-mcp-graph",
+    "criticality_tier": "tier-1-core-runtime",
+    "owning_teams": [
+      "ai-agents-mcp",
+      "architecture-topology"
+    ],
+    "has_agents_md": true
+  }
+}

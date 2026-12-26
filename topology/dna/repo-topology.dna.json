@@ -1,11 +1,34 @@
 {
-  "dna_schema_version": "1.0.0",
-  "generated_at": "2026-12-14T07:39:45Z",
+  "dna_schema_version": "2.1.0",
+  "generated_at": "2026-12-26T13:50:00Z",
+  "organization": "WORLD-OF-METARANG",
+  "repo_id": "REPO-004",
+  "repo_slug": "repo-topology",
+  "layer": "core",
+  "science_branch": "architecture-topology",
+  "ci_profile": "declarative-json",
+  "license": "AGPL-3.0-only",
+  "governance_mode": "master-topology-registry",
+  "issue_guard": "bug-only-locked",
+  "owning_teams": [
+    "architecture-topology"
+  ],
+  "deployment_plane": "declarative-schema-or-ci",
+  "criticality_tier": "Tier-0-Constitutional",
+  "primary_stack": [
+    "Python 3.12 (Zero-Manifest Stdlib Pipeline)",
+    "JSON Schema 2020-12",
+    "Cross-Repo Topology & DNA Catalog",
+    "GitHub Actions YAML"
+  ],
+  "mandatory_verification_commands": [
+    "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. pytest -v tests/"
+  ],
   "identity": {
     "repo": "repo-topology",
     "organization": "WORLD-OF-METARANG",
     "visibility": "public",
-    "license": "AGPL-3.0",
+    "license": "AGPL-3.0-only",
     "layer": "core",
     "architecture_group": "Core Cortex",
     "science_branch": "architecture-topology",
@@ -13,7 +36,7 @@
     "owning_teams": [
       "architecture-topology"
     ],
-    "has_agents_md": false
+    "has_agents_md": true
   },
   "hyperscale_profile": {
     "target_user_scale": "100M+_concurrent_ecosystem",
@@ -27,7 +50,7 @@
       "proto": 0,
       "sol": 0,
       "openapi": 0,
-      "abi_json": 1
+      "abi_json": 0
     },
     "exposed_proto_services": [],
     "consumed_domains": [],
@@ -35,7 +58,14 @@
     "web3_client_stack": []
   },
   "pre_merge_refactor_guards": {
-    "atomic_lock_peers": [],
+    "atomic_lock_peers": [
+      "task-hub",
+      "code-graph",
+      "ai-mcp-server",
+      "audit-engine",
+      "executive-specs",
+      "multiverse-foundation"
+    ],
     "breaking_change_globs": [
       "**/*.proto",
       "**/*openapi*.*",
@@ -45,7 +75,9 @@
       "**/migrations/*.sql",
       "wrangler.toml"
     ],
-    "mandatory_verification_commands": [],
+    "mandatory_verification_commands": [
+      "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. pytest -v tests/"
+    ],
     "require_code_graph_blast_radius": true,
     "require_task_hub_linked_issue": true
   },
@@ -54,5 +86,14 @@
     "ci_caller_workflow": ".github/workflows/metarang-core.yml",
     "dao_public_decision_scope": "architectural-or-tokenomic-breaking-change",
     "mcp_exposure": "/mcp/dev"
-  }
+  },
+  "total_repositories_tracked": 41,
+  "atomic_lock_peers": [
+    "task-hub",
+    "code-graph",
+    "ai-mcp-server",
+    "audit-engine",
+    "executive-specs",
+    "multiverse-foundation"
+  ]
 }

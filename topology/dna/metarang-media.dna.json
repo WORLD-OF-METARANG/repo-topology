@@ -1,5 +1,5 @@
 {
-  "dna_schema_version": "1.0.0",
+  "dna_schema_version": "2.1.0",
   "generated_at": "2026-12-14T07:39:45Z",
   "identity": {
     "repo": "metarang-media",
@@ -13,7 +13,7 @@
     "owning_teams": [
       "automated-media-intelligence"
     ],
-    "has_agents_md": false
+    "has_agents_md": true
   },
   "hyperscale_profile": {
     "target_user_scale": "100M+_concurrent_ecosystem",
@@ -54,5 +54,40 @@
     "ci_caller_workflow": ".github/workflows/metarang-core.yml",
     "dao_public_decision_scope": "architectural-or-tokenomic-breaking-change",
     "mcp_exposure": "/mcp"
-  }
+  },
+  "organization": "WORLD-OF-METARANG",
+  "repo_id": "REPO-011",
+  "operational_alias_id": "REPO-035",
+  "repo_slug": "metarang-media",
+  "layer": "repos",
+  "science_branch": "automated-media-intelligence",
+  "ci_profile": "media-automation",
+  "license": "AGPL-3.0-only",
+  "governance_mode": "single-point-of-entry",
+  "issue_guard": "bug-only-locked",
+  "owning_teams": [
+    "automated-media-intelligence"
+  ],
+  "deployment_plane": "declarative-schema-or-ci",
+  "criticality_tier": "Tier-2-Core-Domain",
+  "primary_stack": [
+    "Node.js 22 ESM",
+    "JSON Ledger Schemas",
+    "XML Sitemap",
+    "Markdown GEO & llms.txt",
+    "GitHub Actions YAML"
+  ],
+  "atomic_lock_peers": [
+    "task-hub",
+    "github-bale-router",
+    "audit-engine",
+    "repo-topology",
+    "i18n-engine",
+    "ci-actions"
+  ],
+  "mandatory_verification_commands": [
+    "npm run lint",
+    "npm run typecheck",
+    "npm test"
+  ]
 }
