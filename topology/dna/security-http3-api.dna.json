@@ -1,6 +1,6 @@
 {
   "dna_schema_version": "1.0.0",
-  "generated_at": "2026-12-14T07:39:45Z",
+  "generated_at": "2026-12-15T08:39:24Z",
   "identity": {
     "repo": "security-http3-api",
     "organization": "WORLD-OF-METARANG",
@@ -14,7 +14,7 @@
       "security-red-team",
       "backend-microservices"
     ],
-    "has_agents_md": false
+    "has_agents_md": true
   },
   "hyperscale_profile": {
     "target_user_scale": "100M+_concurrent_ecosystem",
@@ -36,7 +36,9 @@
     "web3_client_stack": []
   },
   "pre_merge_refactor_guards": {
-    "atomic_lock_peers": [],
+    "atomic_lock_peers": [
+      "ci-actions"
+    ],
     "breaking_change_globs": [
       "**/*.proto",
       "**/*openapi*.*",
@@ -46,7 +48,10 @@
       "**/migrations/*.sql",
       "wrangler.toml"
     ],
-    "mandatory_verification_commands": [],
+    "mandatory_verification_commands": [
+      "python scripts/validate_http3_security.py",
+      "pytest"
+    ],
     "require_code_graph_blast_radius": true,
     "require_task_hub_linked_issue": true
   },

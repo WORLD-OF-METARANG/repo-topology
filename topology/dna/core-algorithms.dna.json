@@ -1,5 +1,5 @@
 {
-  "dna_schema_version": "1.0.0",
+  "dna_schema_version": "2.1.0",
   "generated_at": "2026-12-14T07:39:45Z",
   "identity": {
     "repo": "core-algorithms",
@@ -13,7 +13,7 @@
     "owning_teams": [
       "algorithmic-specifications"
     ],
-    "has_agents_md": false
+    "has_agents_md": true
   },
   "hyperscale_profile": {
     "target_user_scale": "100M+_concurrent_ecosystem",
@@ -54,5 +54,33 @@
     "ci_caller_workflow": ".github/workflows/metarang-core.yml",
     "dao_public_decision_scope": "architectural-or-tokenomic-breaking-change",
     "mcp_exposure": "/mcp/dev"
-  }
+  },
+  "organization": "WORLD-OF-METARANG",
+  "repo_id": "REPO-005",
+  "operational_alias_id": "REPO-015",
+  "repo_slug": "core-algorithms",
+  "license": "AGPL-3.0-only",
+  "science_branch": "algorithmic-specifications",
+  "deployment_plane": "AI-Governance-Specs",
+  "criticality_tier": "Tier-1-Mission-Critical",
+  "primary_stack": [
+    "Python 3.12",
+    "JSON Schema 2020-12",
+    "Markdown Mathematical Specifications",
+    "GitHub Actions YAML"
+  ],
+  "atomic_lock_peers": [
+    "ci-actions",
+    "task-hub",
+    "core-microservices",
+    "dao-governance",
+    "token-psc",
+    "token-psd",
+    "contracts-citizen-levels",
+    "world-3d-server"
+  ],
+  "mandatory_verification_commands": [
+    "PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/extract_org_algorithms.py --check",
+    "PYTHONDONTWRITEBYTECODE=1 pytest -v tests/"
+  ]
 }
